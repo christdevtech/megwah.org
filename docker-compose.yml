@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: megwah-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    command:
+      - --storageEngine=wiredTiger
+    volumes:
+      - megwah_mongo_data:/data/db
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    container_name: megwah-azurite
+    restart: unless-stopped
+    command: 'azurite-blob --blobHost 0.0.0.0 --blobPort 10000 --skipApiVersionCheck'
+    ports:
+      - '10000:10000'
+    volumes:
+      - megwah_azurite_data:/data
+
+volumes:
+  megwah_mongo_data:
+  megwah_azurite_data:
