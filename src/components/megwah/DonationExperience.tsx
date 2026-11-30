@@ -96,13 +96,15 @@ export const DonationExperience: React.FC<Props> = ({
           <p>{fiscalNote}</p>
         </div>
 
-        <div className="bg-white">
-          <iframe
-            src={embedUrl}
-            title="Donate to MegWah via Omprakash Fiscal Sponsorship"
-            className="w-full min-h-[760px] border-0"
-            loading="lazy"
-          />
+        <div className="p-4 sm:p-6 bg-earth-50/60 dark:bg-canopy-950/50">
+          <div className="rounded-xl border border-border bg-white p-3 sm:p-5 shadow-xs overflow-hidden">
+            <iframe
+              src={embedUrl}
+              title="Donate to MegWah via Omprakash Fiscal Sponsorship"
+              className="w-full min-h-[760px] border-0 rounded-lg"
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
 

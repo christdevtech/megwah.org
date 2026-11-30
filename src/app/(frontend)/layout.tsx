@@ -4,6 +4,7 @@ import { GeistMono } from 'geist/font/mono'
 import { draftMode } from 'next/headers'
 import React from 'react'
 
+import type { Media } from '@/payload-types'
 import { AdminBar } from '@/components/AdminBar'
 import { FloatingWhatsappButton } from '@/components/megwah/FloatingWhatsappButton'
 import { Footer } from '@/Footer/Component'
@@ -11,6 +12,7 @@ import { Header } from '@/Header/Component'
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 import { getCachedGlobal } from '@/utilities/getGlobals'
+import { getMediaUrl } from '@/utilities/getMediaUrl'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { cn } from '@/utilities/ui'
@@ -27,8 +29,20 @@ const displaySans = Plus_Jakarta_Sans({
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [{ isEnabled }, siteSettings] = await Promise.all([
     draftMode(),
-    getCachedGlobal('site-settings', 0)(),
+    getCachedGlobal('site-settings', 1)(),
   ])
+
+  const faviconMedia =
+    siteSettings?.favicon && typeof siteSettings.favicon === 'object'
+      ? (siteSettings.favicon as Media)
+      : siteSettings?.logo && typeof siteSettings.logo === 'object'
+        ? (siteSettings.logo as Media)
+        : null
+
+  const faviconHref = faviconMedia?.url
+    ? getMediaUrl(faviconMedia.url, faviconMedia.updatedAt)
+    : '/api/favicon'
+  const faviconType = faviconMedia?.mimeType || undefined
 
   return (
     <html
@@ -38,8 +52,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <head>
         <InitTheme />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href={faviconHref} rel="icon" type={faviconType} />
+        <link href={faviconHref} rel="apple-touch-icon" />
       </head>
       <body>
         <Providers>

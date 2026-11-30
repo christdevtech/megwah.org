@@ -31,6 +31,16 @@ export default buildConfig({
   admin: {
     meta: {
       titleSuffix: ' — MegWah CMS',
+      icons: [
+        {
+          rel: 'icon',
+          url: '/api/favicon',
+        },
+        {
+          rel: 'apple-touch-icon',
+          url: '/api/favicon',
+        },
+      ],
     },
     components: {
       beforeLogin: ['@/components/BeforeLogin'],

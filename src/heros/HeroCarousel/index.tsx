@@ -69,8 +69,9 @@ export const HeroCarousel: React.FC<Page['hero']> = ({ slides }) => {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <CMSLink
                 {...currentSlide.link}
+                appearance={currentSlide.link.appearance || 'default'}
                 size="lg"
-                className="rounded-full bg-leaf-500 hover:bg-leaf-400 text-canopy-950 font-extrabold px-7 shadow-lg"
+                className="rounded-full bg-leaf-400 hover:bg-leaf-500 text-canopy-950 dark:bg-leaf-400 dark:hover:bg-leaf-500 dark:text-canopy-950 font-extrabold px-7 shadow-lg"
               />
             </div>
           )}

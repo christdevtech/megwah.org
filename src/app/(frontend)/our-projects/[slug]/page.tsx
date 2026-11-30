@@ -153,7 +153,7 @@ export default async function ProjectDetailPage({ params: paramsPromise }: Args)
               </p>
               <Button
                 asChild
-                className="w-full rounded-full bg-leaf-500 hover:bg-leaf-400 text-canopy-950 font-extrabold"
+                className="w-full rounded-full bg-leaf-400 hover:bg-leaf-500 text-canopy-950 dark:bg-leaf-400 dark:hover:bg-leaf-500 dark:text-canopy-950 font-extrabold"
               >
                 <Link href="/donate">
                   <Heart className="mr-1.5 h-4 w-4 fill-current" />

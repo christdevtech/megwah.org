@@ -140,22 +140,21 @@ export const FormBlock: React.FC<
           )}
           {!hasSubmitted && (
             <form id={formID} onSubmit={handleSubmit(onSubmit)}>
-              <div className="mb-6 space-y-5">
+              <div className="mb-6 -mx-2.5 flex flex-wrap gap-y-5">
                 {formFromProps.fields?.map((field, index) => {
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   const Field: React.FC<any> = fields?.[field.blockType as keyof typeof fields]
                   if (Field) {
                     return (
-                      <div key={index}>
-                        <Field
-                          form={formFromProps}
-                          {...field}
-                          {...formMethods}
-                          control={control}
-                          errors={errors}
-                          register={register}
-                        />
-                      </div>
+                      <Field
+                        key={index}
+                        form={formFromProps}
+                        {...field}
+                        {...formMethods}
+                        control={control}
+                        errors={errors}
+                        register={register}
+                      />
                     )
                   }
                   return null

@@ -47,13 +47,22 @@ export const PageBannerHero: React.FC<Page['hero']> = ({
 
           {Array.isArray(links) && links.length > 0 && (
             <div className="mt-7 flex flex-wrap gap-3">
-              {links.map(({ link }, i) => (
-                <CMSLink
-                  key={i}
-                  {...link}
-                  className="rounded-full font-bold px-6"
-                />
-              ))}
+              {links.map(({ link }, i) => {
+                const isOutline = link?.appearance === 'outline'
+                return (
+                  <CMSLink
+                    key={i}
+                    {...link}
+                    appearance={link?.appearance || 'default'}
+                    size="lg"
+                    className={
+                      isOutline
+                        ? 'rounded-full font-extrabold px-7 border-2 border-white/80 bg-white/10 text-white hover:bg-white hover:text-canopy-950 dark:border-leaf-400/75 dark:bg-canopy-900/60 dark:text-white dark:hover:bg-leaf-400 dark:hover:text-canopy-950'
+                        : 'rounded-full font-extrabold px-7 bg-leaf-400 text-canopy-950 hover:bg-leaf-500 dark:bg-leaf-400 dark:text-canopy-950 dark:hover:bg-leaf-500 shadow-md'
+                    }
+                  />
+                )
+              })}
             </div>
           )}
         </div>
