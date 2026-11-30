@@ -13,13 +13,19 @@ export const Categories: CollectionConfig = {
     update: authenticated,
   },
   admin: {
+    group: 'Content',
     useAsTitle: 'title',
+    defaultColumns: ['title', 'slug'],
   },
   fields: [
     {
       name: 'title',
       type: 'text',
       required: true,
+    },
+    {
+      name: 'description',
+      type: 'textarea',
     },
     slugField({
       position: undefined,

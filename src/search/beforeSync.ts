@@ -5,16 +5,38 @@ export const beforeSyncWithSearch: BeforeSync = async ({ req, originalDoc, searc
     doc: { relationTo: collection },
   } = searchDoc
 
-  const { slug, id, categories, title, meta } = originalDoc
+  const {
+    slug,
+    id,
+    categories,
+    title,
+    meta,
+    summary,
+    excerpt,
+    featuredImage,
+    heroImage,
+    coverImage,
+  } = originalDoc
+
+  const fallbackImage =
+    meta?.image?.id ||
+    meta?.image ||
+    featuredImage?.id ||
+    featuredImage ||
+    heroImage?.id ||
+    heroImage ||
+    coverImage?.id ||
+    coverImage
 
   const modifiedDoc: DocToSync = {
     ...searchDoc,
     slug,
+    collectionSlug: collection,
     meta: {
       ...meta,
       title: meta?.title || title,
-      image: meta?.image?.id || meta?.image,
-      description: meta?.description,
+      image: fallbackImage,
+      description: meta?.description || summary || excerpt || '',
     },
     categories: [],
   }

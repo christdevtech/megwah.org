@@ -35,12 +35,12 @@ export const Posts: CollectionConfig<'posts'> = {
     read: authenticatedOrPublished,
     update: authenticated,
   },
-  // This config controls what's populated by default when a post is referenced
-  // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property
-  // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'posts'>
   defaultPopulate: {
     title: true,
     slug: true,
+    excerpt: true,
+    heroImage: true,
+    publishedAt: true,
     categories: true,
     meta: {
       image: true,
@@ -48,7 +48,8 @@ export const Posts: CollectionConfig<'posts'> = {
     },
   },
   admin: {
-    defaultColumns: ['title', 'slug', 'updatedAt'],
+    group: 'Content',
+    defaultColumns: ['title', 'publishedAt', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
         generatePreviewPath({
@@ -65,6 +66,7 @@ export const Posts: CollectionConfig<'posts'> = {
       }),
     useAsTitle: 'title',
   },
+  defaultSort: '-publishedAt',
   fields: [
     {
       name: 'title',
@@ -76,6 +78,13 @@ export const Posts: CollectionConfig<'posts'> = {
       tabs: [
         {
           fields: [
+            {
+              name: 'excerpt',
+              type: 'textarea',
+              admin: {
+                description: 'Short summary displayed on blog listing cards and previews.',
+              },
+            },
             {
               name: 'heroImage',
               type: 'upload',
@@ -104,6 +113,14 @@ export const Posts: CollectionConfig<'posts'> = {
         },
         {
           fields: [
+            {
+              name: 'relatedProject',
+              type: 'relationship',
+              relationTo: 'projects',
+              admin: {
+                position: 'sidebar',
+              },
+            },
             {
               name: 'relatedPosts',
               type: 'relationship',
@@ -150,10 +167,7 @@ export const Posts: CollectionConfig<'posts'> = {
 
             MetaDescriptionField({}),
             PreviewField({
-              // if the `generateUrl` function is configured
               hasGenerateFn: true,
-
-              // field paths to match the target field for data
               titlePath: 'meta.title',
               descriptionPath: 'meta.description',
             }),
@@ -190,9 +204,23 @@ export const Posts: CollectionConfig<'posts'> = {
       hasMany: true,
       relationTo: 'users',
     },
-    // This field is only used to populate the user data via the `populateAuthors` hook
-    // This is because the `user` collection has access control locked to protect user privacy
-    // GraphQL will also not return mutated user data that differs from the underlying schema
+    {
+      name: 'allowComments',
+      type: 'checkbox',
+      defaultValue: true,
+      label: 'Enable Comments',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'legacyUrl',
+      type: 'text',
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+      },
+    },
     {
       name: 'populatedAuthors',
       type: 'array',
@@ -224,7 +252,7 @@ export const Posts: CollectionConfig<'posts'> = {
   versions: {
     drafts: {
       autosave: {
-        interval: 100, // We set this interval for optimal live preview
+        interval: 100,
       },
       schedulePublish: true,
     },

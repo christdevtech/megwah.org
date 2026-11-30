@@ -17,6 +17,10 @@ const dirname = path.dirname(filename)
 export const Media: CollectionConfig = {
   slug: 'media',
   folders: true,
+  admin: {
+    group: 'Media & Galleries',
+    defaultColumns: ['filename', 'alt', 'mimeType', 'updatedAt'],
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -27,7 +31,6 @@ export const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
-      //required: true,
     },
     {
       name: 'caption',
@@ -38,10 +41,20 @@ export const Media: CollectionConfig = {
         },
       }),
     },
+    {
+      name: 'sourceUrl',
+      type: 'text',
+      index: true,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Original source URL used for idempotent content migration.',
+      },
+    },
   ],
   upload: {
-    // Upload to the public/media directory in Next.js making them publicly accessible even outside of Payload
     staticDir: path.resolve(dirname, '../../public/media'),
+    mimeTypes: ['image/*', 'application/pdf'],
     adminThumbnail: 'thumbnail',
     focalPoint: true,
     imageSizes: [

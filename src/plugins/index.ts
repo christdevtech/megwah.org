@@ -1,3 +1,4 @@
+import { azureStorage } from '@payloadcms/storage-azure'
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
@@ -10,22 +11,36 @@ import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/
 import { searchFields } from '@/search/fieldOverrides'
 import { beforeSyncWithSearch } from '@/search/beforeSync'
 
-import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
-const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Payload Website Template` : 'Payload Website Template'
+const generateTitle: GenerateTitle<{ title?: string | null }> = ({ doc }) => {
+  return doc?.title ? `${doc.title} | MegWah – My Earth` : 'MegWah – My Earth'
 }
 
-const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
+const generateURL: GenerateURL<{ slug?: string | null }> = ({ doc, collectionConfig }) => {
   const url = getServerSideURL()
+  const slug = doc?.slug
 
-  return doc?.slug ? `${url}/${doc.slug}` : url
+  if (!slug || slug === 'home') return url
+
+  switch (collectionConfig?.slug) {
+    case 'posts':
+      return `${url}/our-blogs/${slug}`
+    case 'projects':
+      return `${url}/our-projects/${slug}`
+    case 'reports':
+      return `${url}/reports/${slug}`
+    default:
+      return `${url}/${slug}`
+  }
 }
+
+const azureConnectionString = process.env.AZURE_STORAGE_CONNECTION_STRING
+const azureAccountBaseUrl = process.env.AZURE_STORAGE_ACCOUNT_BASEURL
 
 export const plugins: Plugin[] = [
   redirectsPlugin({
-    collections: ['pages', 'posts'],
+    collections: ['pages', 'posts', 'projects', 'reports'],
     overrides: {
       // @ts-expect-error - This is a valid override, mapped fields don't resolve to the same type
       fields: ({ defaultFields }) => {
@@ -34,7 +49,8 @@ export const plugins: Plugin[] = [
             return {
               ...field,
               admin: {
-                description: 'You will need to rebuild the website when changing this field.',
+                description:
+                  'Source URL path (e.g. /agroforestry-project or /2025/08/19/happy-world-humanitarian-day).',
               },
             }
           }
@@ -59,6 +75,9 @@ export const plugins: Plugin[] = [
       payment: false,
     },
     formOverrides: {
+      admin: {
+        group: 'Forms & Submissions',
+      },
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
           if ('name' in field && field.name === 'confirmationMessage') {
@@ -79,14 +98,35 @@ export const plugins: Plugin[] = [
         })
       },
     },
+    formSubmissionOverrides: {
+      admin: {
+        group: 'Forms & Submissions',
+      },
+    },
   }),
   searchPlugin({
-    collections: ['posts'],
+    collections: ['posts', 'projects', 'reports'],
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
+      admin: {
+        group: 'Administration',
+      },
       fields: ({ defaultFields }) => {
         return [...defaultFields, ...searchFields]
       },
     },
   }),
+  ...(azureConnectionString
+    ? [
+        azureStorage({
+          collections: {
+            media: true,
+          },
+          allowContainerCreate: process.env.AZURE_STORAGE_ALLOW_CONTAINER_CREATE === 'true',
+          baseURL: azureAccountBaseUrl || '',
+          connectionString: azureConnectionString,
+          containerName: process.env.AZURE_STORAGE_CONTAINER_NAME || 'media',
+        }),
+      ]
+    : []),
 ]

@@ -51,8 +51,16 @@ export const Archive: Block = {
       label: 'Collections To Show',
       options: [
         {
-          label: 'Posts',
+          label: 'Posts (Blog)',
           value: 'posts',
+        },
+        {
+          label: 'Projects',
+          value: 'projects',
+        },
+        {
+          label: 'Reports',
+          value: 'reports',
         },
       ],
     },
@@ -60,7 +68,8 @@ export const Archive: Block = {
       name: 'categories',
       type: 'relationship',
       admin: {
-        condition: (_, siblingData) => siblingData.populateBy === 'collection',
+        condition: (_, siblingData) =>
+          siblingData.populateBy === 'collection' && siblingData.relationTo === 'posts',
       },
       hasMany: true,
       label: 'Categories To Show',
@@ -73,7 +82,7 @@ export const Archive: Block = {
         condition: (_, siblingData) => siblingData.populateBy === 'collection',
         step: 1,
       },
-      defaultValue: 10,
+      defaultValue: 12,
       label: 'Limit',
     },
     {
@@ -84,7 +93,7 @@ export const Archive: Block = {
       },
       hasMany: true,
       label: 'Selection',
-      relationTo: ['posts'],
+      relationTo: ['posts', 'projects', 'reports'],
     },
   ],
   labels: {

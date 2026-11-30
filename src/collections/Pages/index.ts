@@ -2,11 +2,21 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { AccreditationVideo } from '../../blocks/AccreditationVideo/config'
+import { ActivitiesGrid } from '../../blocks/ActivitiesGrid/config'
 import { Archive } from '../../blocks/ArchiveBlock/config'
 import { CallToAction } from '../../blocks/CallToAction/config'
+import { ContactDirectory } from '../../blocks/ContactDirectory/config'
 import { Content } from '../../blocks/Content/config'
+import { DonationHub } from '../../blocks/DonationHub/config'
 import { FormBlock } from '../../blocks/Form/config'
+import { FundingNeedsBlock } from '../../blocks/FundingNeedsBlock/config'
+import { ImpactStats } from '../../blocks/ImpactStats/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { MissionPillars } from '../../blocks/MissionPillars/config'
+import { PartnersCarousel } from '../../blocks/PartnersCarousel/config'
+import { VisionObjectives } from '../../blocks/VisionObjectives/config'
+import { VolunteerDonateSplit } from '../../blocks/VolunteerDonateSplit/config'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -29,14 +39,12 @@ export const Pages: CollectionConfig<'pages'> = {
     read: authenticatedOrPublished,
     update: authenticated,
   },
-  // This config controls what's populated by default when a page is referenced
-  // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property
-  // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'pages'>
   defaultPopulate: {
     title: true,
     slug: true,
   },
   admin: {
+    group: 'Content',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
@@ -72,7 +80,23 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [
+                AccreditationVideo,
+                MissionPillars,
+                ImpactStats,
+                PartnersCarousel,
+                VisionObjectives,
+                ActivitiesGrid,
+                FundingNeedsBlock,
+                DonationHub,
+                VolunteerDonateSplit,
+                ContactDirectory,
+                CallToAction,
+                Content,
+                MediaBlock,
+                Archive,
+                FormBlock,
+              ],
               required: true,
               admin: {
                 initCollapsed: true,
@@ -96,13 +120,9 @@ export const Pages: CollectionConfig<'pages'> = {
             MetaImageField({
               relationTo: 'media',
             }),
-
             MetaDescriptionField({}),
             PreviewField({
-              // if the `generateUrl` function is configured
               hasGenerateFn: true,
-
-              // field paths to match the target field for data
               titlePath: 'meta.title',
               descriptionPath: 'meta.description',
             }),
@@ -127,7 +147,7 @@ export const Pages: CollectionConfig<'pages'> = {
   versions: {
     drafts: {
       autosave: {
-        interval: 100, // We set this interval for optimal live preview
+        interval: 100,
       },
       schedulePublish: true,
     },
