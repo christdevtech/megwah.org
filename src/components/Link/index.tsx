@@ -3,7 +3,7 @@ import { cn } from '@/utilities/ui'
 import Link from 'next/link'
 import React from 'react'
 
-import type { Page, Post } from '@/payload-types'
+import type { Page, Post, Project, Report } from '@/payload-types'
 
 type CMSLinkType = {
   appearance?: 'inline' | ButtonProps['variant']
@@ -12,12 +12,30 @@ type CMSLinkType = {
   label?: string | null
   newTab?: boolean | null
   reference?: {
-    relationTo: 'pages' | 'posts'
-    value: Page | Post | string | number
+    relationTo: 'pages' | 'posts' | 'projects' | 'reports'
+    value: Page | Post | Project | Report | string | number
   } | null
   size?: ButtonProps['size'] | null
   type?: 'custom' | 'reference' | null
   url?: string | null
+}
+
+function resolveReferenceHref(
+  relationTo: 'pages' | 'posts' | 'projects' | 'reports',
+  slug: string,
+): string {
+  switch (relationTo) {
+    case 'pages':
+      return slug === 'home' ? '/' : `/${slug}`
+    case 'posts':
+      return `/our-blogs/${slug}`
+    case 'projects':
+      return `/our-projects/${slug}`
+    case 'reports':
+      return `/reports/${slug}`
+    default:
+      return `/${slug}`
+  }
 }
 
 export const CMSLink: React.FC<CMSLinkType> = (props) => {
@@ -35,9 +53,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   const href =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
-      ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
-          reference.value.slug
-        }`
+      ? resolveReferenceHref(reference.relationTo, reference.value.slug)
       : url
 
   if (!href) return null
@@ -45,10 +61,9 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
   const size = appearance === 'link' ? 'clear' : sizeFromProps
   const newTabProps = newTab ? { rel: 'noopener noreferrer', target: '_blank' } : {}
 
-  /* Ensure we don't break any styles set by richText */
   if (appearance === 'inline') {
     return (
-      <Link className={cn(className)} href={href || url || ''} {...newTabProps}>
+      <Link className={cn(className)} href={href} {...newTabProps}>
         {label && label}
         {children && children}
       </Link>
@@ -57,7 +72,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   return (
     <Button asChild className={className} size={size} variant={appearance}>
-      <Link className={cn(className)} href={href || url || ''} {...newTabProps}>
+      <Link href={href} {...newTabProps}>
         {label && label}
         {children && children}
       </Link>
