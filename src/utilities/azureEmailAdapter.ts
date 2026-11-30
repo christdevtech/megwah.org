@@ -33,13 +33,22 @@ export const azureCommunicationEmailAdapter = (): EmailAdapter => {
           return { simulated: true }
         }
 
+        const subject = message.subject || 'Notification from MegWah'
+        const content =
+          typeof message.html === 'string'
+            ? {
+                subject,
+                html: message.html,
+                plainText: typeof message.text === 'string' ? message.text : undefined,
+              }
+            : {
+                subject,
+                plainText: typeof message.text === 'string' ? message.text : '',
+              }
+
         const poller = await client.beginSend({
           senderAddress: defaultFromAddress,
-          content: {
-            subject: message.subject || 'Notification from MegWah',
-            plainText: typeof message.text === 'string' ? message.text : undefined,
-            html: typeof message.html === 'string' ? message.html : undefined,
-          },
+          content,
           recipients: {
             to: recipients,
           },

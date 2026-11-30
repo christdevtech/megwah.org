@@ -24,13 +24,6 @@ import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { revalidateProject, revalidateProjectDelete } from './hooks/revalidateProject'
 
-export const PROJECT_PILLARS = [
-  { label: 'Eco-School', value: 'eco-school' },
-  { label: 'Youth Leadership Training', value: 'youth-leadership' },
-  { label: 'Community Intervention', value: 'community-intervention' },
-  { label: 'Policy Advocacy', value: 'policy-advocacy' },
-] as const
-
 export const Projects: CollectionConfig = {
   slug: 'projects',
   labels: {
@@ -90,10 +83,10 @@ export const Projects: CollectionConfig = {
               fields: [
                 {
                   name: 'pillar',
-                  type: 'select',
+                  type: 'relationship',
+                  relationTo: 'project-pillars',
                   required: true,
                   index: true,
-                  options: [...PROJECT_PILLARS],
                   admin: { width: '34%' },
                 },
                 {

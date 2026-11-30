@@ -372,26 +372,34 @@ export const MEGWAH_IMPACT_STATS = [
 
 export const MEGWAH_PILLARS = [
   {
+    slug: 'eco-school',
     title: 'Eco-School',
     icon: 'sprout' as const,
+    sortOrder: 1,
     description:
       'Experiential environmental education that connects children and adolescents directly with nature through EcoKids clubs, holiday Eco-Camps, and child-led Community Orchards.',
   },
   {
+    slug: 'youth-leadership',
     title: 'Youth Leadership Training',
     icon: 'users' as const,
+    sortOrder: 2,
     description:
       'Equipping young people aged 18–35 with conservation leadership, GIS & Eco-Tech mapping, climate innovation, and green entrepreneurship skills.',
   },
   {
+    slug: 'community-intervention',
     title: 'Community Intervention',
     icon: 'trees' as const,
+    sortOrder: 3,
     description:
       'Curative and preventive field restoration including agroforestry, indigenous seed preservation, clean water (WASH) infrastructure, and human-wildlife coexistence.',
   },
   {
+    slug: 'policy-advocacy',
     title: 'Policy Advocacy',
     icon: 'scale' as const,
+    sortOrder: 4,
     description:
       'Engaging municipal councils, traditional authorities, and global UN forums (UNEP & ECOSOC) to embed indigenous knowledge and environmental accountability into policy.',
   },

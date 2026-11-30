@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     pages: Page;
     projects: Project;
+    'project-pillars': ProjectPillar;
     posts: Post;
     reports: Report;
     'gallery-albums': GalleryAlbum;
@@ -97,6 +98,7 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'project-pillars': ProjectPillarsSelect<false> | ProjectPillarsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     reports: ReportsSelect<false> | ReportsSelect<true>;
     'gallery-albums': GalleryAlbumsSelect<false> | GalleryAlbumsSelect<true>;
@@ -484,7 +486,7 @@ export interface Post {
 export interface Project {
   id: string;
   title: string;
-  pillar: 'eco-school' | 'youth-leadership' | 'community-intervention' | 'policy-advocacy';
+  pillar: string | ProjectPillar;
   location?: string | null;
   beneficiaries?: string | null;
   /**
@@ -541,6 +543,24 @@ export interface Project {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-pillars".
+ */
+export interface ProjectPillar {
+  id: string;
+  title: string;
+  description?: string | null;
+  icon?: ('sprout' | 'users' | 'trees' | 'scale' | 'globe' | 'droplets') | null;
+  sortOrder?: number | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Reusable photo albums that can be linked across multiple Projects and Annual Reports without duplicating uploads.
@@ -1527,6 +1547,10 @@ export interface PayloadLockedDocument {
         value: string | Project;
       } | null)
     | ({
+        relationTo: 'project-pillars';
+        value: string | ProjectPillar;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: string | Post;
       } | null)
@@ -2023,6 +2047,20 @@ export interface ProjectsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-pillars_select".
+ */
+export interface ProjectPillarsSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  icon?: T;
+  sortOrder?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

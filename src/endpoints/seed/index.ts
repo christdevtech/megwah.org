@@ -1,4 +1,4 @@
-import type { File, Payload, PayloadRequest } from 'payload'
+import type { File, Payload, PayloadRequest, RequiredDataFromCollectionSlug } from 'payload'
 import {
   decodeHtmlEntities,
   htmlToLexical,
@@ -561,6 +561,42 @@ export const seed = async ({
     { from: '/posts', to: '/our-blogs' },
   ]
 
+  const pillarIdBySlug = new Map<string, string>()
+
+  for (const pillarMeta of MEGWAH_PILLARS) {
+    const existingPillar = await payload.find({
+      collection: 'project-pillars',
+      where: { slug: { equals: pillarMeta.slug } },
+      limit: 1,
+      depth: 0,
+    })
+
+    const pillarData = {
+      title: pillarMeta.title,
+      slug: pillarMeta.slug,
+      description: pillarMeta.description,
+      icon: pillarMeta.icon,
+      sortOrder: pillarMeta.sortOrder,
+    }
+
+    if (existingPillar.docs[0]) {
+      const updated = await payload.update({
+        collection: 'project-pillars',
+        id: existingPillar.docs[0].id,
+        context: ctx,
+        data: pillarData,
+      })
+      pillarIdBySlug.set(pillarMeta.slug, String(updated.id))
+    } else {
+      const created = await payload.create({
+        collection: 'project-pillars',
+        context: ctx,
+        data: pillarData,
+      })
+      pillarIdBySlug.set(pillarMeta.slug, String(created.id))
+    }
+  }
+
   const projectIdBySlug = new Map<string, string>()
 
   for (const projMeta of MEGWAH_PROJECTS) {
@@ -594,11 +630,16 @@ export const seed = async ({
       depth: 0,
     })
 
+    const pillarId = pillarIdBySlug.get(projMeta.pillar)
+    if (!pillarId) {
+      throw new Error(`Missing seeded project pillar for slug "${projMeta.pillar}"`)
+    }
+
     const projectPayload = {
       title: projMeta.title,
       slug: projMeta.slug,
       _status: 'published' as const,
-      pillar: projMeta.pillar,
+      pillar: pillarId,
       location: projMeta.location,
       beneficiaries: projMeta.beneficiaries,
       summary: projMeta.summary,
@@ -920,7 +961,7 @@ export const seed = async ({
   payload.logger.info('— Upserting core pages (Home, About, Partner With Us, Contact, Donate)...')
   const upsertPage = async (
     slug: string,
-    data: Parameters<typeof payload.create<'pages'>>[0]['data'],
+    data: RequiredDataFromCollectionSlug<'pages'>,
   ): Promise<string> => {
     const existing = await payload.find({
       collection: 'pages',

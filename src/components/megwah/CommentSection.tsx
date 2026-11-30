@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { CheckCircle2, MessageSquare } from 'lucide-react'
 import type { Comment } from '@/payload-types'
 import { Button } from '@/components/ui/button'
@@ -17,30 +17,42 @@ interface Props {
 
 const STORAGE_KEY = 'megwah_commenter_profile'
 
+function loadSavedCommenterProfile(): {
+  authorName: string
+  authorEmail: string
+  website: string
+  rememberMe: boolean
+} {
+  if (typeof window === 'undefined') {
+    return { authorName: '', authorEmail: '', website: '', rememberMe: false }
+  }
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      return {
+        authorName: parsed.authorName || '',
+        authorEmail: parsed.authorEmail || '',
+        website: parsed.website || '',
+        rememberMe: true,
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return { authorName: '', authorEmail: '', website: '', rememberMe: false }
+}
+
 export const CommentSection: React.FC<Props> = ({ postId, initialComments }) => {
-  const [authorName, setAuthorName] = useState('')
-  const [authorEmail, setAuthorEmail] = useState('')
-  const [website, setWebsite] = useState('')
+  const initialProfile = loadSavedCommenterProfile()
+  const [authorName, setAuthorName] = useState(initialProfile.authorName)
+  const [authorEmail, setAuthorEmail] = useState(initialProfile.authorEmail)
+  const [website, setWebsite] = useState(initialProfile.website)
   const [body, setBody] = useState('')
-  const [rememberMe, setRememberMe] = useState(false)
+  const [rememberMe, setRememberMe] = useState(initialProfile.rememberMe)
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (parsed.authorName) setAuthorName(parsed.authorName)
-        if (parsed.authorEmail) setAuthorEmail(parsed.authorEmail)
-        if (parsed.website) setWebsite(parsed.website)
-        setRememberMe(true)
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

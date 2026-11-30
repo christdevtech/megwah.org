@@ -11,11 +11,13 @@ export interface LexicalTextNode {
   style: string
   text: string
   version: 1
+  [k: string]: unknown
 }
 
 export interface LexicalLinebreakNode {
   type: 'linebreak'
   version: 1
+  [k: string]: unknown
 }
 
 export interface LexicalLinkNode {
@@ -30,6 +32,7 @@ export interface LexicalLinkNode {
   format: ''
   indent: 0
   version: 3
+  [k: string]: unknown
 }
 
 export type InlineLexicalNode = LexicalTextNode | LexicalLinebreakNode | LexicalLinkNode
@@ -42,6 +45,7 @@ export interface LexicalParagraphNode {
   indent: 0
   textFormat: number
   version: 1
+  [k: string]: unknown
 }
 
 export interface LexicalHeadingNode {
@@ -52,6 +56,7 @@ export interface LexicalHeadingNode {
   format: ''
   indent: 0
   version: 1
+  [k: string]: unknown
 }
 
 export interface LexicalListItemNode {
@@ -63,6 +68,7 @@ export interface LexicalListItemNode {
   format: ''
   indent: 0
   version: 1
+  [k: string]: unknown
 }
 
 export interface LexicalListNode {
@@ -75,6 +81,7 @@ export interface LexicalListNode {
   format: ''
   indent: 0
   version: 1
+  [k: string]: unknown
 }
 
 export interface LexicalQuoteNode {
@@ -84,6 +91,7 @@ export interface LexicalQuoteNode {
   format: ''
   indent: 0
   version: 1
+  [k: string]: unknown
 }
 
 export type BlockLexicalNode =

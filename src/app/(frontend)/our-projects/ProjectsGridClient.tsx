@@ -2,19 +2,27 @@
 
 import React, { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
-import type { Project } from '@/payload-types'
-import { PROJECT_PILLARS } from '@/collections/Projects'
+import type { Project, ProjectPillar } from '@/payload-types'
 import { ProjectCard } from '@/components/megwah/ProjectCard'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/utilities/ui'
 
-export const ProjectsGridClient: React.FC<{ projects: Project[] }> = ({ projects }) => {
+const getProjectPillarId = (pillar: Project['pillar']): string | null => {
+  if (!pillar) return null
+  return typeof pillar === 'object' ? pillar.id : pillar
+}
+
+export const ProjectsGridClient: React.FC<{
+  projects: Project[]
+  pillars: ProjectPillar[]
+}> = ({ projects, pillars }) => {
   const [selectedPillar, setSelectedPillar] = useState<string>('ALL')
   const [searchQuery, setSearchQuery] = useState('')
 
   const filtered = useMemo(() => {
     return projects.filter((proj) => {
-      const matchesPillar = selectedPillar === 'ALL' || proj.pillar === selectedPillar
+      const matchesPillar =
+        selectedPillar === 'ALL' || getProjectPillarId(proj.pillar) === selectedPillar
       const q = searchQuery.trim().toLowerCase()
       const matchesQuery =
         !q ||
@@ -29,7 +37,11 @@ export const ProjectsGridClient: React.FC<{ projects: Project[] }> = ({ projects
     <div>
       {/* Filter Controls */}
       <div className="mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by pillar">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label="Filter projects by pillar"
+        >
           <button
             type="button"
             role="tab"
@@ -44,23 +56,23 @@ export const ProjectsGridClient: React.FC<{ projects: Project[] }> = ({ projects
           >
             All Pillars ({projects.length})
           </button>
-          {PROJECT_PILLARS.map((pillar) => {
-            const count = projects.filter((p) => p.pillar === pillar.value).length
+          {pillars.map((pillar) => {
+            const count = projects.filter((p) => getProjectPillarId(p.pillar) === pillar.id).length
             return (
               <button
-                key={pillar.value}
+                key={pillar.id}
                 type="button"
                 role="tab"
-                aria-selected={selectedPillar === pillar.value}
-                onClick={() => setSelectedPillar(pillar.value)}
+                aria-selected={selectedPillar === pillar.id}
+                onClick={() => setSelectedPillar(pillar.id)}
                 className={cn(
                   'rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
-                  selectedPillar === pillar.value
+                  selectedPillar === pillar.id
                     ? 'bg-canopy-800 text-white shadow-sm'
                     : 'bg-earth-100 text-foreground hover:bg-earth-200 dark:bg-card',
                 )}
               >
-                {pillar.label} ({count})
+                {pillar.title} ({count})
               </button>
             )
           })}

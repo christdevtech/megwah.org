@@ -4,16 +4,10 @@ import { ArrowUpRight, MapPin } from 'lucide-react'
 import type { Project } from '@/payload-types'
 import { Media } from '@/components/Media'
 
-const PILLAR_LABELS: Record<Project['pillar'], string> = {
-  'eco-school': 'Eco-School',
-  'youth-leadership': 'Youth Leadership',
-  'community-intervention': 'Community Intervention',
-  'policy-advocacy': 'Policy Advocacy',
-}
-
 export const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const href = `/our-projects/${project.slug}`
-  const pillarLabel = PILLAR_LABELS[project.pillar] || 'Conservation'
+  const pillarLabel =
+    project.pillar && typeof project.pillar === 'object' ? project.pillar.title : 'Conservation'
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">

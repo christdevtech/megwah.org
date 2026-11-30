@@ -16,13 +16,6 @@ import { ProjectCard } from '@/components/megwah/ProjectCard'
 import { Button } from '@/components/ui/button'
 import { generateMeta } from '@/utilities/generateMeta'
 
-const PILLAR_LABELS: Record<Project['pillar'], string> = {
-  'eco-school': 'Eco-School',
-  'youth-leadership': 'Youth Leadership Training',
-  'community-intervention': 'Community Intervention',
-  'policy-advocacy': 'Policy Advocacy',
-}
-
 export async function generateStaticParams() {
   try {
     const payload = await getPayload({ config: configPromise })
@@ -107,7 +100,9 @@ export default async function ProjectDetailPage({ params: paramsPromise }: Args)
 
           <div className="max-w-4xl space-y-4">
             <span className="inline-block rounded-full bg-leaf-400/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-leaf-400 ring-1 ring-leaf-400/35">
-              {PILLAR_LABELS[project.pillar] || 'Conservation'}
+              {project.pillar && typeof project.pillar === 'object'
+                ? project.pillar.title
+                : 'Conservation'}
             </span>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight text-white">

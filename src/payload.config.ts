@@ -12,6 +12,7 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Partners } from './collections/Partners'
 import { Posts } from './collections/Posts'
+import { ProjectPillars } from './collections/ProjectPillars'
 import { Projects } from './collections/Projects'
 import { Reports } from './collections/Reports'
 import { Users } from './collections/Users'
@@ -67,10 +68,14 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
     transactionOptions: process.env.MONGODB_TRANSACTIONS === 'true' ? undefined : false,
+    connectOptions: {
+      serverSelectionTimeoutMS: Number(process.env.MONGODB_CONNECT_TIMEOUT_MS || 5000),
+    },
   }),
   collections: [
     Pages,
     Projects,
+    ProjectPillars,
     Posts,
     Reports,
     GalleryAlbums,

@@ -1,0 +1,15 @@
+node_modules
+.pnpm-store
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+public/media
+coverage
+playwright-report
+test-results
+*.log
+README.md
+implementation_plan.md

@@ -17,19 +17,18 @@ export const AccreditationVideoBlockComponent: React.FC<AccreditationVideoBlockP
   enableStickyMiniPlayer = true,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false)
-  const [isFloating, setIsFloating] = useState(false)
+  const [isOutOfView, setIsOutOfView] = useState(false)
   const [dismissedMini, setDismissedMini] = useState(false)
   const wrapperRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     if (!isPlaying || !enableStickyMiniPlayer || dismissedMini) {
-      setIsFloating(false)
       return
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsFloating(!entry.isIntersecting)
+        setIsOutOfView(!entry.isIntersecting)
       },
       { threshold: 0.2 },
     )
@@ -39,6 +38,8 @@ export const AccreditationVideoBlockComponent: React.FC<AccreditationVideoBlockP
     }
     return () => observer.disconnect()
   }, [isPlaying, enableStickyMiniPlayer, dismissedMini])
+
+  const isFloating = isPlaying && Boolean(enableStickyMiniPlayer) && !dismissedMini && isOutOfView
 
   const customThumb =
     typeof videoThumbnail === 'object' && videoThumbnail?.url
@@ -115,7 +116,7 @@ export const AccreditationVideoBlockComponent: React.FC<AccreditationVideoBlockP
                     aria-label="Dock video player"
                     onClick={() => {
                       setDismissedMini(true)
-                      setIsFloating(false)
+                      setIsOutOfView(false)
                     }}
                     className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/75 text-white hover:bg-black cursor-pointer"
                   >
