@@ -3,6 +3,7 @@ import { slugField } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { iconField } from '@/fields/icon'
 
 export const ProjectPillars: CollectionConfig = {
   slug: 'project-pillars',
@@ -40,19 +41,10 @@ export const ProjectPillars: CollectionConfig = {
       name: 'description',
       type: 'textarea',
     },
-    {
-      name: 'icon',
-      type: 'select',
+    iconField({
       defaultValue: 'sprout',
-      options: [
-        { label: 'Sprout / Eco-School', value: 'sprout' },
-        { label: 'Users / Youth Leadership', value: 'users' },
-        { label: 'Trees / Community Intervention', value: 'trees' },
-        { label: 'Scale / Policy Advocacy', value: 'scale' },
-        { label: 'Globe / Conservation', value: 'globe' },
-        { label: 'Droplets / Water & WASH', value: 'droplets' },
-      ],
-    },
+      defaultCategory: 'nature',
+    }),
     {
       name: 'sortOrder',
       type: 'number',

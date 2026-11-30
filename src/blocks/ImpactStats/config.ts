@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { iconField } from '@/fields/icon'
 
 export const ImpactStats: Block = {
   slug: 'impactStats',
@@ -47,21 +48,12 @@ export const ImpactStats: Block = {
                 placeholder: 'e.g. +',
               },
             },
-            {
-              name: 'icon',
-              type: 'select',
+            iconField({
               defaultValue: 'trees',
-              options: [
-                { label: 'Trees / Reforestation', value: 'trees' },
-                { label: 'Leaf / Conservation Leaders', value: 'leaf' },
-                { label: 'MapPin / Communities', value: 'mapPin' },
-                { label: 'Users / People Reached', value: 'users' },
-                { label: 'Award / Ambassadors', value: 'award' },
-                { label: 'Heart / Volunteers', value: 'heart' },
-                { label: 'Apple / Orchards', value: 'apple' },
-              ] as const,
-              admin: { width: '50%' },
-            },
+              overrides: {
+                admin: { width: '50%' },
+              },
+            }),
           ],
         },
         {

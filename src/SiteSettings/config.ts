@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
+import { iconField } from '@/fields/icon'
 import { revalidateSiteSettings } from './hooks/revalidateSiteSettings'
 
 export const SiteSettings: GlobalConfig = {
@@ -140,20 +141,16 @@ export const SiteSettings: GlobalConfig = {
                 {
                   type: 'row',
                   fields: [
-                    {
+                    iconField({
                       name: 'platform',
-                      type: 'select',
+                      label: 'Platform Icon',
+                      defaultValue: 'facebook',
                       required: true,
-                      options: [
-                        { label: 'Facebook', value: 'facebook' },
-                        { label: 'YouTube', value: 'youtube' },
-                        { label: 'WhatsApp', value: 'whatsapp' },
-                        { label: 'Instagram', value: 'instagram' },
-                        { label: 'LinkedIn', value: 'linkedin' },
-                        { label: 'X / Twitter', value: 'x' },
-                      ] as const,
-                      admin: { width: '35%' },
-                    },
+                      defaultCategory: 'social',
+                      overrides: {
+                        admin: { width: '35%' },
+                      },
+                    }),
                     {
                       name: 'label',
                       type: 'text',

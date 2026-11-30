@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { iconField } from '@/fields/icon'
 import { link } from '@/fields/link'
 
 export const MissionPillars: Block = {
@@ -69,18 +70,12 @@ export const MissionPillars: Block = {
               required: true,
               admin: { width: '60%' },
             },
-            {
-              name: 'icon',
-              type: 'select',
+            iconField({
               defaultValue: 'sprout',
-              options: [
-                { label: 'Sprout / Eco-School', value: 'sprout' },
-                { label: 'Users / Youth Leadership', value: 'users' },
-                { label: 'Trees / Community Intervention', value: 'trees' },
-                { label: 'Scale / Policy Advocacy', value: 'scale' },
-              ] as const,
-              admin: { width: '40%' },
-            },
+              overrides: {
+                admin: { width: '40%' },
+              },
+            }),
           ],
         },
         {

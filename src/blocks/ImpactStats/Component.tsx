@@ -1,19 +1,9 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
-import { Apple, Award, Heart, Leaf, MapPin, Trees, Users } from 'lucide-react'
 import type { ImpactStatsBlock as ImpactStatsBlockProps } from '@/payload-types'
 import { Media } from '@/components/Media'
-
-const STAT_ICONS = {
-  trees: Trees,
-  leaf: Leaf,
-  mapPin: MapPin,
-  users: Users,
-  award: Award,
-  heart: Heart,
-  apple: Apple,
-}
+import { MegwahIcon } from '@/components/megwah/icons/MegwahIcon'
 
 const AnimatedNumber: React.FC<{ target: number; suffix?: string | null; active: boolean }> = ({
   target,
@@ -104,29 +94,24 @@ export const ImpactStatsBlockComponent: React.FC<ImpactStatsBlockProps> = ({
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {(stats || []).map((stat, idx) => {
-            const IconComp = STAT_ICONS[stat.icon || 'trees'] || Trees
-            return (
-              <div
-                key={stat.id || idx}
-                className="rounded-2xl border border-white/12 bg-white/5 backdrop-blur-xs p-6 flex flex-col justify-between hover:bg-white/10 transition-colors"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-leaf-400/20 text-leaf-400">
-                    <IconComp className="h-5 w-5" />
-                  </span>
-                </div>
-                <div>
-                  <div className="text-3xl md:text-4xl font-black tracking-tight text-leaf-400">
-                    <AnimatedNumber target={stat.value} suffix={stat.suffix} active={inView} />
-                  </div>
-                  <p className="mt-2 text-sm leading-snug text-white/85 font-medium">
-                    {stat.label}
-                  </p>
-                </div>
+          {(stats || []).map((stat, idx) => (
+            <div
+              key={stat.id || idx}
+              className="rounded-2xl border border-white/12 bg-white/5 backdrop-blur-xs p-6 flex flex-col justify-between hover:bg-white/10 transition-colors"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-leaf-400/20 text-leaf-400">
+                  <MegwahIcon name={stat.icon} fallback="trees" className="h-5 w-5" />
+                </span>
               </div>
-            )
-          })}
+              <div>
+                <div className="text-3xl md:text-4xl font-black tracking-tight text-leaf-400">
+                  <AnimatedNumber target={stat.value} suffix={stat.suffix} active={inView} />
+                </div>
+                <p className="mt-2 text-sm leading-snug text-white/85 font-medium">{stat.label}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

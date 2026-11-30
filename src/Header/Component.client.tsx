@@ -17,6 +17,7 @@ import {
 import type { Header, Media, Project, Report, SiteSetting } from '@/payload-types'
 import { Logo } from '@/components/Logo/Logo'
 import { CMSLink } from '@/components/Link'
+import { MegwahIcon } from '@/components/megwah/icons/MegwahIcon'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/utilities/ui'
 
@@ -110,16 +111,19 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
               <span className="hidden lg:inline text-[11px] font-medium text-leaf-400">
                 UNEP & UN ECOSOC Accredited
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 {socials.map((s, idx) => (
                   <a
                     key={idx}
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold hover:text-leaf-400 transition-colors"
+                    aria-label={s.label}
+                    title={s.label}
+                    className="inline-flex items-center gap-1.5 font-semibold hover:text-leaf-400 transition-colors"
                   >
-                    {s.label}
+                    <MegwahIcon name={s.platform} fallback="globe" className="h-3.5 w-3.5" />
+                    <span className="sr-only sm:not-sr-only">{s.label}</span>
                   </a>
                 ))}
               </div>

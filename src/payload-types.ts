@@ -552,7 +552,7 @@ export interface ProjectPillar {
   id: string;
   title: string;
   description?: string | null;
-  icon?: ('sprout' | 'users' | 'trees' | 'scale' | 'globe' | 'droplets') | null;
+  icon?: string | null;
   sortOrder?: number | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
@@ -744,7 +744,7 @@ export interface MissionPillarsBlock {
   secondaryImage?: (string | null) | Media;
   pillars: {
     title: string;
-    icon?: ('sprout' | 'users' | 'trees' | 'scale') | null;
+    icon?: string | null;
     description: string;
     enableLink?: boolean | null;
     link?: {
@@ -787,7 +787,7 @@ export interface ImpactStatsBlock {
   stats: {
     value: number;
     suffix?: string | null;
-    icon?: ('trees' | 'leaf' | 'mapPin' | 'users' | 'award' | 'heart' | 'apple') | null;
+    icon?: string | null;
     label: string;
     id?: string | null;
   }[];
@@ -845,7 +845,7 @@ export interface ActivitiesGridBlock {
   subtitle?: string | null;
   activities: {
     title: string;
-    icon?: ('users' | 'trees' | 'scale' | 'sprout' | 'wheat' | 'droplets' | 'microscope') | null;
+    icon?: string | null;
     description?: string | null;
     id?: string | null;
   }[];
@@ -2638,7 +2638,7 @@ export interface SiteSetting {
   googleMapsEmbedUrl?: string | null;
   socialLinks?:
     | {
-        platform: 'facebook' | 'youtube' | 'whatsapp' | 'instagram' | 'linkedin' | 'x';
+        platform: string;
         label: string;
         url: string;
         id?: string | null;

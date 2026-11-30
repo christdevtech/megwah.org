@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { iconField } from '@/fields/icon'
 
 export const ActivitiesGrid: Block = {
   slug: 'activitiesGrid',
@@ -39,21 +40,12 @@ export const ActivitiesGrid: Block = {
               required: true,
               admin: { width: '60%' },
             },
-            {
-              name: 'icon',
-              type: 'select',
+            iconField({
               defaultValue: 'sprout',
-              options: [
-                { label: 'Users / Leadership', value: 'users' },
-                { label: 'Trees / Tree Planting', value: 'trees' },
-                { label: 'Scale / Policy Advocacy', value: 'scale' },
-                { label: 'Sprout / Agroforestry', value: 'sprout' },
-                { label: 'Wheat / Organic Farming', value: 'wheat' },
-                { label: 'Droplets / WASH', value: 'droplets' },
-                { label: 'Microscope / Research & Conservation', value: 'microscope' },
-              ] as const,
-              admin: { width: '40%' },
-            },
+              overrides: {
+                admin: { width: '40%' },
+              },
+            }),
           ],
         },
         {

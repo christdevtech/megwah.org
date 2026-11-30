@@ -1,16 +1,9 @@
 import React from 'react'
-import { Scale, Sprout, Trees, Users } from 'lucide-react'
 import type { MissionPillarsBlock as MissionPillarsBlockProps } from '@/payload-types'
 import { Media } from '@/components/Media'
 import { CMSLink } from '@/components/Link'
 import { SectionShell } from '@/components/megwah/SectionShell'
-
-const PILLAR_ICONS = {
-  sprout: Sprout,
-  users: Users,
-  trees: Trees,
-  scale: Scale,
-}
+import { MegwahIcon } from '@/components/megwah/icons/MegwahIcon'
 
 export const MissionPillarsBlockComponent: React.FC<MissionPillarsBlockProps> = ({
   watermarkText,
@@ -73,34 +66,31 @@ export const MissionPillarsBlockComponent: React.FC<MissionPillarsBlockProps> = 
 
           {/* 2x2 Pillars Grid */}
           <div className="grid gap-5 sm:grid-cols-2">
-            {(pillars || []).map((pillar, idx) => {
-              const IconComp = PILLAR_ICONS[pillar.icon || 'sprout'] || Sprout
-              return (
-                <div
-                  key={pillar.id || idx}
-                  className="group rounded-2xl border border-border bg-card p-6 shadow-xs hover:border-leaf-600/50 hover:shadow-md transition-all"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-canopy-800/10 text-canopy-800 dark:bg-leaf-400/15 dark:text-leaf-400 group-hover:bg-canopy-800 group-hover:text-leaf-400 transition-colors">
-                      <IconComp className="h-5 w-5" />
-                    </span>
-                    <h3 className="text-lg font-extrabold text-card-foreground">{pillar.title}</h3>
-                  </div>
-                  <div className="h-1 w-12 rounded-full bg-leaf-600 mb-3" />
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {pillar.description}
-                  </p>
-                  {pillar.enableLink && pillar.link && (
-                    <div className="mt-4">
-                      <CMSLink
-                        {...pillar.link}
-                        className="text-xs font-bold uppercase tracking-wider text-canopy-800 dark:text-leaf-400 hover:underline"
-                      />
-                    </div>
-                  )}
+            {(pillars || []).map((pillar, idx) => (
+              <div
+                key={pillar.id || idx}
+                className="group rounded-2xl border border-border bg-card p-6 shadow-xs hover:border-leaf-600/50 hover:shadow-md transition-all"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-canopy-800/10 text-canopy-800 dark:bg-leaf-400/15 dark:text-leaf-400 group-hover:bg-canopy-800 group-hover:text-leaf-400 transition-colors">
+                    <MegwahIcon name={pillar.icon} fallback="sprout" className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-lg font-extrabold text-card-foreground">{pillar.title}</h3>
                 </div>
-              )
-            })}
+                <div className="h-1 w-12 rounded-full bg-leaf-600 mb-3" />
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {pillar.description}
+                </p>
+                {pillar.enableLink && pillar.link && (
+                  <div className="mt-4">
+                    <CMSLink
+                      {...pillar.link}
+                      className="text-xs font-bold uppercase tracking-wider text-canopy-800 dark:text-leaf-400 hover:underline"
+                    />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </div>
