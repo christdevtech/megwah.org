@@ -606,26 +606,35 @@ export const seed = async ({
     }
   }
 
-  // Helper to upsert deduplicated GalleryAlbums by title/slug
+  // Helper to upsert deduplicated GalleryAlbums by title/slug (preloaded to avoid any unique slug collisions)
   const albumIdBySlug = new Map<string, string>()
-  const ensureGalleryAlbum = async (albumTitle: string, imageUrls: string[]): Promise<string | null> => {
-    if (!imageUrls.length) return null
-    const albumSlug = toKebabCase(albumTitle)
+  const normalizeAlbumKey = (str: string): string =>
+    toKebabCase(str)
       .replace(/[^a-z0-9-]/g, '')
       .replace(/-+/g, '-')
       .replace(/^-|-$/g, '')
-    if (albumIdBySlug.has(albumSlug)) {
-      return albumIdBySlug.get(albumSlug)!
-    }
 
-    const existing = await payload.find({
-      collection: 'gallery-albums',
-      where: {
-        or: [{ slug: { equals: albumSlug } }, { title: { equals: albumTitle } }],
-      },
-      limit: 1,
-      depth: 0,
-    })
+  const existingAlbumsScan = await payload.find({
+    collection: 'gallery-albums',
+    limit: 200,
+    depth: 0,
+  })
+  for (const alb of existingAlbumsScan.docs) {
+    const id = String(alb.id)
+    if (alb.slug) {
+      albumIdBySlug.set(alb.slug, id)
+      albumIdBySlug.set(normalizeAlbumKey(alb.slug), id)
+    }
+    if (alb.title) {
+      albumIdBySlug.set(toKebabCase(alb.title), id)
+      albumIdBySlug.set(normalizeAlbumKey(alb.title), id)
+    }
+  }
+
+  const ensureGalleryAlbum = async (albumTitle: string, imageUrls: string[]): Promise<string | null> => {
+    if (!imageUrls.length) return null
+    const albumSlug = normalizeAlbumKey(albumTitle)
+    const rawKebab = toKebabCase(albumTitle)
 
     // Cap per-album initial migration batch at 8 images so HTTP seed completes well within Azure Container Apps timeout
     const cappedUrls = imageUrls.slice(0, 8)
@@ -639,31 +648,54 @@ export const seed = async ({
       uploadedImages.push({ media: mediaId })
     }
 
-    if (existing.docs[0]) {
+    const knownId = albumIdBySlug.get(albumSlug) || albumIdBySlug.get(rawKebab)
+    if (knownId) {
       const updated = await payload.update({
         collection: 'gallery-albums',
-        id: existing.docs[0].id,
+        id: knownId,
         context: getCtx(),
         data: {
           title: albumTitle,
           images: uploadedImages,
         },
       })
-      albumIdBySlug.set(albumSlug, String(updated.id))
-      return String(updated.id)
+      const updatedId = String(updated.id)
+      albumIdBySlug.set(albumSlug, updatedId)
+      albumIdBySlug.set(rawKebab, updatedId)
+      return updatedId
     }
 
-    const created = await payload.create({
-      collection: 'gallery-albums',
-      context: getCtx(),
-      data: {
-        title: albumTitle,
-        slug: albumSlug,
-        images: uploadedImages,
-      },
-    })
-    albumIdBySlug.set(albumSlug, String(created.id))
-    return String(created.id)
+    try {
+      const created = await payload.create({
+        collection: 'gallery-albums',
+        context: getCtx(),
+        data: {
+          title: albumTitle,
+          slug: albumSlug,
+          images: uploadedImages,
+        },
+      })
+      const createdId = String(created.id)
+      albumIdBySlug.set(albumSlug, createdId)
+      albumIdBySlug.set(rawKebab, createdId)
+      return createdId
+    } catch {
+      const fallback = await payload.find({
+        collection: 'gallery-albums',
+        where: {
+          or: [{ slug: { equals: albumSlug } }, { title: { equals: albumTitle } }],
+        },
+        limit: 1,
+        depth: 0,
+      })
+      if (fallback.docs[0]) {
+        const id = String(fallback.docs[0].id)
+        albumIdBySlug.set(albumSlug, id)
+        albumIdBySlug.set(rawKebab, id)
+        return id
+      }
+      return null
+    }
   }
 
   // 7. Migrate All 11 Projects + Shared Filterable Gallery Albums
