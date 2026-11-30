@@ -17,7 +17,6 @@ param publicServerUrl string = 'https://megwah.org'
 @description('Strong Payload CMS JWT & encryption secret.')
 param payloadSecret string
 
-@secure()
 @description('Administrator username for Azure Cosmos DB for MongoDB vCore.')
 param mongoAdminLogin string = 'megwahadmin'
 
