@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-
+import { permanentRedirect } from 'next/navigation'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import configPromise from '@payload-config'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
@@ -29,8 +29,8 @@ export async function generateStaticParams() {
 
     return (
       pages.docs
-        ?.filter((doc) => doc.slug !== 'home')
-        .map(({ slug }) => ({ slug })) || []
+        ?.filter((doc) => doc.slug && doc.slug !== 'home')
+        .map(({ slug }) => ({ slug: [slug!] })) || []
     )
   } catch {
     return []
@@ -39,14 +39,35 @@ export async function generateStaticParams() {
 
 type Args = {
   params: Promise<{
-    slug?: string
+    slug?: string[]
   }>
+}
+
+function isLegacyWpDatePost(segments: string[]): string | null {
+  if (segments.length !== 4) return null
+  const [year, month, day, postSlug] = segments
+  if (/^\d{4}$/.test(year) && /^\d{1,2}$/.test(month) && /^\d{1,2}$/.test(day) && postSlug) {
+    return decodeURIComponent(postSlug)
+  }
+  return null
 }
 
 export default async function Page({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
-  const { slug = 'home' } = await paramsPromise
-  const decodedSlug = decodeURIComponent(slug)
+  const { slug: rawSegments = ['home'] } = await paramsPromise
+  const segments = Array.isArray(rawSegments) ? rawSegments : [rawSegments]
+
+  const legacyPostSlug = isLegacyWpDatePost(segments)
+  if (legacyPostSlug) {
+    permanentRedirect(`/our-blogs/${encodeURIComponent(legacyPostSlug)}`)
+  }
+
+  if (segments.length > 1) {
+    const multiSegmentUrl = '/' + segments.map((s) => decodeURIComponent(s)).join('/')
+    return <PayloadRedirects url={multiSegmentUrl} />
+  }
+
+  const decodedSlug = decodeURIComponent(segments[0] || 'home')
   const url = '/' + decodedSlug
   let page: RequiredDataFromCollectionSlug<'pages'> | null
 
@@ -54,7 +75,7 @@ export default async function Page({ params: paramsPromise }: Args) {
     slug: decodedSlug,
   })
 
-  if (!page && slug === 'home') {
+  if (!page && decodedSlug === 'home') {
     page = homeStatic
   }
 
@@ -78,12 +99,20 @@ export default async function Page({ params: paramsPromise }: Args) {
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { slug = 'home' } = await paramsPromise
-  const decodedSlug = decodeURIComponent(slug)
+  const { slug: rawSegments = ['home'] } = await paramsPromise
+  const segments = Array.isArray(rawSegments) ? rawSegments : [rawSegments]
+  if (segments.length !== 1) {
+    return {}
+  }
+
+  const decodedSlug = decodeURIComponent(segments[0] || 'home')
   const page =
     (await queryPageBySlug({
       slug: decodedSlug,
-    })) || (decodedSlug === 'home' ? (homeStatic as Partial<RequiredDataFromCollectionSlug<'pages'>>) : null)
+    })) ||
+    (decodedSlug === 'home'
+      ? (homeStatic as Partial<RequiredDataFromCollectionSlug<'pages'>>)
+      : null)
 
   return generateMeta({ doc: page })
 }
