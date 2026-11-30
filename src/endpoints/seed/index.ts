@@ -51,10 +51,36 @@ const MIME_BY_EXT: Record<string, string> = {
   pdf: 'application/pdf',
 }
 
+const LEGACY_WP_PATH_CORRECTIONS: Record<string, string> = {
+  'https://megwah.org/wp-content/uploads/2023/05/Gp-pic-LWC-scaled.jpg':
+    'https://megwah.org/wp-content/uploads/2023/06/Gp-pic-LWC-scaled.jpg',
+  'https://megwah.org/wp-content/uploads/2023/05/IMG_20220726_123440-scaled.jpg':
+    'https://megwah.org/wp-content/uploads/2023/06/IMG_20220726_123440-scaled.jpg',
+  'https://megwah.org/wp-content/uploads/2023/05/IMG_20220726_130927.jpg':
+    'https://megwah.org/wp-content/uploads/2023/06/IMG_20220726_130927.jpg',
+  'https://megwah.org/wp-content/uploads/2023/05/er10transp.png':
+    'https://megwah.org/wp-content/uploads/2023/10/er10transp.png',
+  'https://megwah.org/wp-content/uploads/2023/05/NEBF_origBlue.webp':
+    'https://megwah.org/wp-content/uploads/2023/10/NEBF_origBlue.webp',
+  'https://megwah.org/wp-content/uploads/2023/05/WC_new_site_logo.png':
+    'https://megwah.org/wp-content/uploads/2023/10/WC_new_site_logo.png',
+  'https://megwah.org/wp-content/uploads/2023/05/homepage-banner-with-stats-jan21.png':
+    'https://megwah.org/wp-content/uploads/2023/10/homepage-banner-with-stats-jan21.png',
+  'https://megwah.org/wp-content/uploads/2023/05/commerce-site-logo_22.webp':
+    'https://megwah.org/wp-content/uploads/2023/10/commerce-site-logo_22.webp',
+  'https://megwah.org/wp-content/uploads/2023/05/omprakash-logo-small-nav@2x.png':
+    'https://megwah.org/wp-content/uploads/2023/10/omprakash-logo-small-nav@2x.png',
+  'https://megwah.org/wp-content/uploads/2023/05/kanthari_logo_2D-2.png':
+    'https://megwah.org/wp-content/uploads/2023/10/kanthari_logo_2D-2.png',
+  'https://megwah.org/wp-content/uploads/2023/05/vonat.jpg':
+    'https://megwah.org/wp-content/uploads/2023/10/vonat.jpg',
+}
+
 function normalizeWpImageUrl(rawUrl: string): string {
   const clean = decodeHtmlEntities(rawUrl).trim()
   // Strip WordPress intermediate thumbnail dimensions like -300x200.jpg when full size exists
-  return clean.replace(/-\d+x\d+(?=\.(?:jpe?g|png|webp)$)/i, '')
+  const stripped = clean.replace(/-\d+x\d+(?=\.(?:jpe?g|png|webp)$)/i, '')
+  return LEGACY_WP_PATH_CORRECTIONS[stripped] || stripped
 }
 
 async function fetchJsonSafe<T>(url: string): Promise<T | null> {
@@ -64,7 +90,10 @@ async function fetchJsonSafe<T>(url: string): Promise<T | null> {
       signal: AbortSignal.timeout(25000),
     })
     if (!res.ok) return null
-    return (await res.json()) as T
+    const rawText = await res.text()
+    // WordPress/Elementor occasionally prepends <style>...</style> blocks before the JSON array
+    const cleaned = rawText.replace(/^(?:\s*<style\b[\s\S]*?<\/style>\s*)+/i, '').trim()
+    return JSON.parse(cleaned) as T
   } catch {
     return null
   }
@@ -260,28 +289,39 @@ export const seed = async ({
   req?: PayloadRequest
 }): Promise<void> => {
   payload.logger.info('Starting MegWah (megwah.org) WordPress -> Payload CMS migration & seed...')
-  const ctx = { disableRevalidate: true }
+  // Fresh context object per operation so @payloadcms/plugin-cloud-storage never shares skipCloudStorage across calls
+  const getCtx = () => ({ disableRevalidate: true })
 
-  // Media cache in memory + DB lookup for 100% idempotent uploads
+  // Media cache in memory + DB lookup with automatic self-healing for missing Azure blobs or 84-byte placeholders
   const mediaCache = new Map<string, string>()
 
   const ensureMedia = async (url: string, alt: string, fallbackSlug: string): Promise<string> => {
-    const normalized = url.toLowerCase().endsWith('.pdf') ? url.trim() : normalizeWpImageUrl(url)
+    const rawTrimmed = decodeHtmlEntities(url).trim()
+    const normalized = rawTrimmed.toLowerCase().endsWith('.pdf')
+      ? rawTrimmed
+      : normalizeWpImageUrl(rawTrimmed)
     if (mediaCache.has(normalized)) {
       return mediaCache.get(normalized)!
     }
 
     const existing = await payload.find({
       collection: 'media',
-      where: { sourceUrl: { equals: normalized } },
+      where: {
+        or: [{ sourceUrl: { equals: normalized } }, { sourceUrl: { equals: rawTrimmed } }],
+      },
       limit: 1,
       depth: 0,
     })
 
-    if (existing.docs[0]) {
-      const id = String(existing.docs[0].id)
-      mediaCache.set(normalized, id)
-      return id
+    const existingDoc = existing.docs[0]
+    if (existingDoc) {
+      const isHealthy =
+        (existingDoc.filesize ?? 0) > 250 && existingDoc.updatedAt !== existingDoc.createdAt
+      if (isHealthy) {
+        const id = String(existingDoc.id)
+        mediaCache.set(normalized, id)
+        return id
+      }
     }
 
     const file = await fetchRemoteFile(normalized, fallbackSlug)
@@ -293,9 +333,30 @@ export const seed = async ({
         ? `${file.name.slice(0, dotIdx)}-${urlHash}${file.name.slice(dotIdx)}`
         : `${file.name}-${urlHash}`
 
+    if (existingDoc) {
+      const keepExistingFilename =
+        (existingDoc.filesize ?? 0) > 250 && Boolean(existingDoc.filename)
+      const repaired = await payload.update({
+        collection: 'media',
+        id: existingDoc.id,
+        context: getCtx(),
+        data: {
+          alt: alt || existingDoc.alt || 'MegWah environmental conservation in Cameroon',
+          sourceUrl: normalized,
+        },
+        file: {
+          ...file,
+          name: keepExistingFilename ? existingDoc.filename! : uniqueName,
+        },
+      })
+      const repairedId = String(repaired.id)
+      mediaCache.set(normalized, repairedId)
+      return repairedId
+    }
+
     const created = await payload.create({
       collection: 'media',
-      context: ctx,
+      context: getCtx(),
       data: {
         alt: alt || 'MegWah environmental conservation in Cameroon',
         sourceUrl: normalized,
@@ -338,7 +399,7 @@ export const seed = async ({
 
     const created = await payload.create({
       collection: 'users',
-      context: ctx,
+      context: getCtx(),
       data: {
         email,
         name,
@@ -357,44 +418,41 @@ export const seed = async ({
 
   // 3. Ensure Brand Assets & Hero Media
   payload.logger.info('— Uploading brand logos and core hero photographs...')
-  const [logoId, faviconId, homeSlide1Id, homeSlide2Id, homeSlide3Id, bgPhoto1Id, bgPhoto2Id] =
-    await Promise.all([
-      ensureMedia(
-        'https://megwah.org/wp-content/uploads/2023/04/megwah-logo.jpg',
-        'MegWah – My Earth Logo',
-        'megwah-logo',
-      ),
-      ensureMedia(
-        'https://megwah.org/wp-content/uploads/2023/05/cropped-cropped-Logo11-1.png',
-        'MegWah Emblem',
-        'megwah-favicon',
-      ),
-      ensureMedia(
-        'https://megwah.org/wp-content/uploads/2023/05/Home2edited.jpg',
-        'MegWah Eco-Camp youth outdoor learning in Cameroon',
-        'home-hero-1',
-      ),
-      ensureMedia(
-        'https://megwah.org/wp-content/uploads/2023/05/Gp-pic-LWC-scaled.jpg',
-        'MegWah Young Environmental Ambassadors group photograph',
-        'home-hero-2',
-      ),
-      ensureMedia(
-        'https://megwah.org/wp-content/uploads/2023/05/IMG_20220726_123440-scaled.jpg',
-        'MegWah community tree planting and agroforestry action',
-        'home-hero-3',
-      ),
-      ensureMedia(
-        'https://megwah.org/wp-content/uploads/2023/05/IMG_20220726_130927.jpg',
-        'MegWah Eco-School field workshop with children',
-        'pillar-photo-2',
-      ),
-      ensureMedia(
-        'https://megwah.org/wp-content/uploads/2023/05/environmental-protection-683437_1280.jpg',
-        'Environmental protection in Cameroon',
-        'contact-banner',
-      ),
-    ])
+  const logoId = await ensureMedia(
+    'https://megwah.org/wp-content/uploads/2023/04/megwah-logo.jpg',
+    'MegWah – My Earth Logo',
+    'megwah-logo',
+  )
+  const faviconId = await ensureMedia(
+    'https://megwah.org/wp-content/uploads/2023/05/cropped-cropped-Logo11-1.png',
+    'MegWah Emblem',
+    'megwah-favicon',
+  )
+  const homeSlide1Id = await ensureMedia(
+    'https://megwah.org/wp-content/uploads/2023/05/Home2edited.jpg',
+    'MegWah Eco-Camp youth outdoor learning in Cameroon',
+    'home-hero-1',
+  )
+  const homeSlide2Id = await ensureMedia(
+    'https://megwah.org/wp-content/uploads/2023/06/Gp-pic-LWC-scaled.jpg',
+    'MegWah Young Environmental Ambassadors group photograph',
+    'home-hero-2',
+  )
+  const homeSlide3Id = await ensureMedia(
+    'https://megwah.org/wp-content/uploads/2023/06/IMG_20220726_123440-scaled.jpg',
+    'MegWah community tree planting and agroforestry action',
+    'home-hero-3',
+  )
+  const bgPhoto1Id = await ensureMedia(
+    'https://megwah.org/wp-content/uploads/2023/06/IMG_20220726_130927.jpg',
+    'MegWah Eco-School field workshop with children',
+    'pillar-photo-2',
+  )
+  const bgPhoto2Id = await ensureMedia(
+    'https://megwah.org/wp-content/uploads/2023/05/environmental-protection-683437_1280.jpg',
+    'Environmental protection in Cameroon',
+    'contact-banner',
+  )
 
   // 4. Seed Categories
   payload.logger.info('— Upserting blog categories...')
@@ -411,33 +469,40 @@ export const seed = async ({
     } else {
       const created = await payload.create({
         collection: 'categories',
-        context: ctx,
+        context: getCtx(),
         data: cat,
       })
       categoryIdBySlug.set(cat.slug, String(created.id))
     }
   }
 
-  // 5. Seed Partners (All 8 Logos + External URLs)
+  // 5. Seed Partners (All 8 Logos + External URLs; preserves any manually uploaded partner logos)
   payload.logger.info('— Upserting 8 institutional partners & funders...')
   const partnerIds: string[] = []
   for (const partner of MEGWAH_PARTNERS) {
-    const logoMediaId = await ensureMedia(
-      partner.logoUrl,
-      `${partner.name} logo`,
-      toKebabCase(partner.name),
-    )
     const existing = await payload.find({
       collection: 'partners',
       where: { name: { equals: partner.name } },
       limit: 1,
-      depth: 0,
+      depth: 1,
     })
-    if (existing.docs[0]) {
+    const existingPartner = existing.docs[0]
+    const existingLogo =
+      existingPartner?.logo && typeof existingPartner.logo === 'object' ? existingPartner.logo : null
+    const hasHealthyLogo =
+      Boolean(existingLogo) &&
+      (existingLogo?.filesize ?? 0) > 250 &&
+      existingLogo?.updatedAt !== existingLogo?.createdAt
+
+    const logoMediaId = hasHealthyLogo
+      ? String(existingLogo!.id)
+      : await ensureMedia(partner.logoUrl, `${partner.name} logo`, toKebabCase(partner.name))
+
+    if (existingPartner) {
       const updated = await payload.update({
         collection: 'partners',
-        id: existing.docs[0].id,
-        context: ctx,
+        id: existingPartner.id,
+        context: getCtx(),
         data: {
           logo: logoMediaId,
           websiteUrl: partner.websiteUrl,
@@ -449,7 +514,7 @@ export const seed = async ({
     } else {
       const created = await payload.create({
         collection: 'partners',
-        context: ctx,
+        context: getCtx(),
         data: {
           name: partner.name,
           logo: logoMediaId,
@@ -486,13 +551,13 @@ export const seed = async ({
       await payload.update({
         collection: 'funding-needs',
         id: existing.docs[0].id,
-        context: ctx,
+        context: getCtx(),
         data: payloadData,
       })
     } else {
       await payload.create({
         collection: 'funding-needs',
-        context: ctx,
+        context: getCtx(),
         data: payloadData,
       })
     }
@@ -514,8 +579,8 @@ export const seed = async ({
       depth: 0,
     })
 
-    // Cap per-album initial migration batch at 24 images for fast seed execution while keeping full diversity
-    const cappedUrls = imageUrls.slice(0, 24)
+    // Cap per-album initial migration batch at 8 images so HTTP seed completes well within Azure Container Apps timeout
+    const cappedUrls = imageUrls.slice(0, 8)
     const uploadedImages: Array<{ media: string; caption?: string }> = []
     for (let i = 0; i < cappedUrls.length; i++) {
       const mediaId = await ensureMedia(
@@ -530,7 +595,7 @@ export const seed = async ({
       const updated = await payload.update({
         collection: 'gallery-albums',
         id: existing.docs[0].id,
-        context: ctx,
+        context: getCtx(),
         data: {
           title: albumTitle,
           images: uploadedImages,
@@ -542,7 +607,7 @@ export const seed = async ({
 
     const created = await payload.create({
       collection: 'gallery-albums',
-      context: ctx,
+      context: getCtx(),
       data: {
         title: albumTitle,
         slug: albumSlug,
@@ -583,14 +648,14 @@ export const seed = async ({
       const updated = await payload.update({
         collection: 'project-pillars',
         id: existingPillar.docs[0].id,
-        context: ctx,
+        context: getCtx(),
         data: pillarData,
       })
       pillarIdBySlug.set(pillarMeta.slug, String(updated.id))
     } else {
       const created = await payload.create({
         collection: 'project-pillars',
-        context: ctx,
+        context: getCtx(),
         data: pillarData,
       })
       pillarIdBySlug.set(pillarMeta.slug, String(created.id))
@@ -658,14 +723,14 @@ export const seed = async ({
       const updated = await payload.update({
         collection: 'projects',
         id: existing.docs[0].id,
-        context: ctx,
+        context: getCtx(),
         data: projectPayload,
       })
       projectIdBySlug.set(projMeta.slug, String(updated.id))
     } else {
       const created = await payload.create({
         collection: 'projects',
-        context: ctx,
+        context: getCtx(),
         data: projectPayload,
       })
       projectIdBySlug.set(projMeta.slug, String(created.id))
@@ -723,13 +788,13 @@ export const seed = async ({
     await payload.update({
       collection: 'reports',
       id: existingReport.docs[0].id,
-      context: ctx,
+      context: getCtx(),
       data: reportData,
     })
   } else {
     await payload.create({
       collection: 'reports',
-      context: ctx,
+      context: getCtx(),
       data: reportData,
     })
   }
@@ -824,13 +889,13 @@ export const seed = async ({
       await payload.update({
         collection: 'posts',
         id: existingPost.docs[0].id,
-        context: ctx,
+        context: getCtx(),
         data: postPayload,
       })
     } else {
       await payload.create({
         collection: 'posts',
-        context: ctx,
+        context: getCtx(),
         data: postPayload,
       })
     }
@@ -926,7 +991,7 @@ export const seed = async ({
       const updated = await payload.update({
         collection: 'forms',
         id: existing.docs[0].id,
-        context: ctx,
+        context: getCtx(),
         data: formData,
       })
       return String(updated.id)
@@ -934,7 +999,7 @@ export const seed = async ({
 
     const created = await payload.create({
       collection: 'forms',
-      context: ctx,
+      context: getCtx(),
       data: formData,
     })
     return String(created.id)
@@ -973,14 +1038,14 @@ export const seed = async ({
       const updated = await payload.update({
         collection: 'pages',
         id: existing.docs[0].id,
-        context: ctx,
+        context: getCtx(),
         data,
       })
       return String(updated.id)
     }
     const created = await payload.create({
       collection: 'pages',
-      context: ctx,
+      context: getCtx(),
       data,
     })
     return String(created.id)
@@ -1318,7 +1383,7 @@ export const seed = async ({
   payload.logger.info('— Updating SiteSettings, Header, and Footer globals...')
   await payload.updateGlobal({
     slug: 'site-settings',
-    context: ctx,
+    context: getCtx(),
     data: {
       siteName: 'MegWah',
       tagline: 'My Earth',
@@ -1372,7 +1437,7 @@ export const seed = async ({
 
   await payload.updateGlobal({
     slug: 'header',
-    context: ctx,
+    context: getCtx(),
     data: {
       showTopBar: true,
       navItems: [
@@ -1443,7 +1508,7 @@ export const seed = async ({
 
   await payload.updateGlobal({
     slug: 'footer',
-    context: ctx,
+    context: getCtx(),
     data: {
       brandDescription:
         'UNEP-accredited & UN ECOSOC consultative environmental organization empowering local communities, children, and young people in Cameroon.',
@@ -1509,7 +1574,7 @@ export const seed = async ({
     if (!existing.docs[0]) {
       await payload.create({
         collection: 'redirects',
-        context: ctx,
+        context: getCtx(),
         data: {
           from: pair.from,
           to: {
@@ -1518,6 +1583,24 @@ export const seed = async ({
           },
         },
       })
+    }
+  }
+
+  // 14. Final self-healing sweep for any remaining media records missing Azure Blob binaries
+  const allMedia = await payload.find({
+    collection: 'media',
+    limit: 500,
+    depth: 0,
+  })
+  for (const doc of allMedia.docs) {
+    if (!doc.sourceUrl) continue
+    const isHealthy = (doc.filesize ?? 0) > 250 && doc.updatedAt !== doc.createdAt
+    if (!isHealthy) {
+      await ensureMedia(
+        doc.sourceUrl,
+        doc.alt || 'MegWah environmental conservation in Cameroon',
+        doc.filename?.replace(/\.[^.]+$/, '') || 'megwah-media',
+      )
     }
   }
 
