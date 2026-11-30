@@ -797,6 +797,11 @@ export const seed = async ({
       sortOrder: projMeta.sortOrder,
       legacySlug: `/${projMeta.slug}`,
       publishedAt: wpPage?.date || new Date().toISOString(),
+      meta: {
+        title: `${projMeta.title} | MegWah – My Earth`,
+        description: projMeta.summary,
+        image: featuredImageId,
+      },
     }
 
     if (existing.docs[0]) {
@@ -862,6 +867,12 @@ export const seed = async ({
     galleryAlbums: reportAlbumIds,
     showInNav: true,
     publishedAt: wpReportPage?.date || '2024-12-15T12:00:00.000Z',
+    meta: {
+      title: 'Meg Wah Activities Report for 2023/2024 | MegWah – My Earth',
+      description:
+        'Comprehensive annual review of MegWah’s reforestation, Eco-School, youth climate leadership, clean water (WASH), and policy advocacy milestones across Cameroon during 2023–2024.',
+      image: homeSlide2Id,
+    },
   }
 
   if (existingReport.docs[0]) {

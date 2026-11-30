@@ -7,7 +7,8 @@ const defaultOpenGraph: Metadata['openGraph'] = {
     'MegWah (My Earth) is a UNEP-accredited and UN ECOSOC consultative environmental organization in Buea, Cameroon empowering communities, children, and young people.',
   images: [
     {
-      url: `${getServerSideURL()}/website-template-OG.webp`,
+      url: `${getServerSideURL()}/api/favicon`,
+      alt: 'MegWah – My Earth',
     },
   ],
   siteName: 'MegWah – My Earth',

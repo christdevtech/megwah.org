@@ -95,8 +95,22 @@ export default async function OurProjectsPage() {
   )
 }
 
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+
 export const metadata: Metadata = {
   title: 'Our Projects | MegWah – My Earth',
   description:
     'Explore all 11 MegWah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
+  openGraph: mergeOpenGraph({
+    title: 'Our Projects | MegWah – My Earth',
+    description:
+      'Explore all 11 MegWah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
+    url: '/our-projects',
+  }),
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Our Projects | MegWah – My Earth',
+    description:
+      'Explore all 11 MegWah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
+  },
 }

@@ -39,7 +39,6 @@ type Args = {
 }
 
 export default async function BlogPostDetailPage({ params: paramsPromise }: Args) {
-  const { isEnabled: draft } = await draftMode()
   const { slug = '' } = await paramsPromise
   const decodedSlug = decodeURIComponent(slug)
   const url = `/our-blogs/${decodedSlug}`
@@ -102,7 +101,7 @@ export default async function BlogPostDetailPage({ params: paramsPromise }: Args
   return (
     <article className="pb-20">
       <PayloadRedirects disableNotFound url={url} />
-      {draft && <LivePreviewListener />}
+      <LivePreviewListener />
 
       {/* Article Header */}
       <header className="bg-canopy-950 text-white py-16 md:py-24">
@@ -191,7 +190,7 @@ export default async function BlogPostDetailPage({ params: paramsPromise }: Args
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
   const post = await queryPostBySlug({ slug: decodeURIComponent(slug) })
-  return generateMeta({ doc: post })
+  return generateMeta({ doc: post, collectionSlug: 'posts' })
 }
 
 const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {

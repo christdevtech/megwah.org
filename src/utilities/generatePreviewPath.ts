@@ -15,15 +15,16 @@ type Props = {
 }
 
 export const generatePreviewPath = ({ collection, slug }: Props) => {
-  if (slug === undefined || slug === null) {
-    return null
-  }
+  const cleanSlug = typeof slug === 'string' ? slug.trim() : ''
+  const prefix = collectionPrefixMap[collection] ?? ''
 
-  const encodedSlug = encodeURIComponent(slug)
-  const path =
-    collection === 'pages' && slug === 'home'
-      ? '/'
-      : `${collectionPrefixMap[collection] ?? ''}/${encodedSlug}`
+  let path = '/'
+  if (cleanSlug) {
+    const encodedSlug = encodeURIComponent(cleanSlug)
+    path = collection === 'pages' && cleanSlug === 'home' ? '/' : `${prefix}/${encodedSlug}`
+  } else if (prefix) {
+    path = prefix
+  }
 
   const encodedParams = new URLSearchParams({
     path,

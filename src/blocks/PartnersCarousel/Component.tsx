@@ -1,17 +1,25 @@
 import React from 'react'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
-import { ExternalLink } from 'lucide-react'
 
 import type { Partner, PartnersCarouselBlock as PartnersCarouselBlockProps } from '@/payload-types'
 import { SectionShell } from '@/components/megwah/SectionShell'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 import { MEGWAH_PARTNERS } from '@/endpoints/seed/megwahData'
+import { PartnersDisplayClient } from './PartnersDisplay.client'
 
 export const PartnersCarouselBlockComponent: React.FC<PartnersCarouselBlockProps> = async ({
   eyebrow,
   heading,
   subtitle,
+  displayMode,
+  gridColumns,
+  sliderVariant,
+  scrollSpeed,
+  scrollDirection,
+  visibleCards,
+  pauseOnHover,
+  showControls,
 }) => {
   let partners: Partner[] = []
   try {
@@ -52,33 +60,17 @@ export const PartnersCarouselBlockComponent: React.FC<PartnersCarouselBlockProps
       heading={heading}
       subtitle={subtitle}
     >
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-        {items.map((partner, idx) => (
-          <a
-            key={idx}
-            href={partner.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative flex flex-col items-center justify-center rounded-2xl border border-border bg-white p-6 h-36 shadow-xs hover:-translate-y-0.5 hover:shadow-md hover:border-leaf-600/40 transition-all"
-          >
-            {partner.logoSrc ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={partner.logoSrc}
-                alt={partner.name}
-                loading="lazy"
-                className="max-h-16 max-w-[170px] object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            ) : (
-              <span className="text-center text-sm font-bold text-canopy-900">{partner.name}</span>
-            )}
-            <span className="mt-2.5 text-[11px] font-semibold text-muted-foreground group-hover:text-canopy-800 inline-flex items-center gap-1 text-center line-clamp-1">
-              {partner.name}
-              <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-            </span>
-          </a>
-        ))}
-      </div>
+      <PartnersDisplayClient
+        items={items}
+        displayMode={displayMode}
+        gridColumns={gridColumns}
+        sliderVariant={sliderVariant}
+        scrollSpeed={scrollSpeed}
+        scrollDirection={scrollDirection}
+        visibleCards={visibleCards}
+        pauseOnHover={pauseOnHover}
+        showControls={showControls}
+      />
     </SectionShell>
   )
 }

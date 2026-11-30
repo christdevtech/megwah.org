@@ -803,6 +803,17 @@ export interface PartnersCarouselBlock {
   eyebrow?: string | null;
   heading: string;
   subtitle?: string | null;
+  /**
+   * Choose whether to display partners as an animated slider or a static grid.
+   */
+  displayMode?: ('slider' | 'grid') | null;
+  gridColumns?: ('3' | '4' | '5') | null;
+  sliderVariant?: ('continuous' | 'step' | 'page') | null;
+  scrollSpeed?: ('slow' | 'normal' | 'fast') | null;
+  scrollDirection?: ('left' | 'right') | null;
+  visibleCards?: ('3' | '4' | '5') | null;
+  pauseOnHover?: boolean | null;
+  showControls?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'partnersCarousel';
@@ -1812,6 +1823,14 @@ export interface PartnersCarouselBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   subtitle?: T;
+  displayMode?: T;
+  gridColumns?: T;
+  sliderVariant?: T;
+  scrollSpeed?: T;
+  scrollDirection?: T;
+  visibleCards?: T;
+  pauseOnHover?: T;
+  showControls?: T;
   id?: T;
   blockName?: T;
 }

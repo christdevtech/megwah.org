@@ -54,8 +54,22 @@ export default async function ReportsIndexPage() {
   )
 }
 
+import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+
 export const metadata: Metadata = {
   title: 'Activities Reports | MegWah – My Earth',
   description:
     'Download MegWah’s official annual activity reports and explore field photo highlights from Cameroon.',
+  openGraph: mergeOpenGraph({
+    title: 'Activities Reports | MegWah – My Earth',
+    description:
+      'Download MegWah’s official annual activity reports and explore field photo highlights from Cameroon.',
+    url: '/reports',
+  }),
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Activities Reports | MegWah – My Earth',
+    description:
+      'Download MegWah’s official annual activity reports and explore field photo highlights from Cameroon.',
+  },
 }

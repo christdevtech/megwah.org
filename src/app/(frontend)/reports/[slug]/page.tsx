@@ -37,7 +37,6 @@ type Args = {
 }
 
 export default async function ReportDetailPage({ params: paramsPromise }: Args) {
-  const { isEnabled: draft } = await draftMode()
   const { slug = '' } = await paramsPromise
   const decodedSlug = decodeURIComponent(slug)
   const url = `/reports/${decodedSlug}`
@@ -56,7 +55,7 @@ export default async function ReportDetailPage({ params: paramsPromise }: Args) 
   return (
     <article className="pb-20">
       <PayloadRedirects disableNotFound url={url} />
-      {draft && <LivePreviewListener />}
+      <LivePreviewListener />
 
       {/* Report Header & Primary Download CTA */}
       <header className="bg-canopy-950 text-white py-20 md:py-24">
@@ -140,7 +139,7 @@ export default async function ReportDetailPage({ params: paramsPromise }: Args) 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
   const report = await queryReportBySlug({ slug: decodeURIComponent(slug) })
-  return generateMeta({ doc: report })
+  return generateMeta({ doc: report, collectionSlug: 'reports' })
 }
 
 const queryReportBySlug = cache(async ({ slug }: { slug: string }) => {

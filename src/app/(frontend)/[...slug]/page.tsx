@@ -53,7 +53,6 @@ function isLegacyWpDatePost(segments: string[]): string | null {
 }
 
 export default async function Page({ params: paramsPromise }: Args) {
-  const { isEnabled: draft } = await draftMode()
   const { slug: rawSegments = ['home'] } = await paramsPromise
   const segments = Array.isArray(rawSegments) ? rawSegments : [rawSegments]
 
@@ -89,8 +88,7 @@ export default async function Page({ params: paramsPromise }: Args) {
     <article>
       <PageClient />
       <PayloadRedirects disableNotFound url={url} />
-
-      {draft && <LivePreviewListener />}
+      <LivePreviewListener />
 
       <RenderHero {...hero} />
       <RenderBlocks blocks={layout} />
@@ -114,7 +112,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
       ? (homeStatic as Partial<RequiredDataFromCollectionSlug<'pages'>>)
       : null)
 
-  return generateMeta({ doc: page })
+  return generateMeta({ doc: page, collectionSlug: 'pages' })
 }
 
 const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
@@ -125,6 +123,7 @@ const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
     const result = await payload.find({
       collection: 'pages',
       draft,
+      depth: 2,
       limit: 1,
       pagination: false,
       overrideAccess: draft,

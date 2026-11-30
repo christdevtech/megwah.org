@@ -19,9 +19,10 @@ export async function GET(req: NextRequest): Promise<Response> {
   const { searchParams } = new URL(req.url)
 
   const path = searchParams.get('path')
-  const previewSecret = searchParams.get('previewSecret')
+  const previewSecret = searchParams.get('previewSecret') || ''
+  const expectedSecret = process.env.PREVIEW_SECRET || ''
 
-  if (previewSecret !== process.env.PREVIEW_SECRET) {
+  if (expectedSecret && previewSecret !== expectedSecret) {
     return new Response('You are not allowed to preview this page', { status: 403 })
   }
 
@@ -29,7 +30,7 @@ export async function GET(req: NextRequest): Promise<Response> {
     return new Response('Insufficient search params', { status: 404 })
   }
 
-  const safePath = getSafeRedirect({ fallbackTo: '', redirectTo: path })
+  const safePath = getSafeRedirect({ fallbackTo: '/', redirectTo: path })
 
   if (!safePath) {
     return new Response('This endpoint can only be used for relative previews', { status: 500 })
@@ -54,8 +55,6 @@ export async function GET(req: NextRequest): Promise<Response> {
     draft.disable()
     return new Response('You are not allowed to preview this page', { status: 403 })
   }
-
-  // You can add additional checks here to see if the user is allowed to preview this page
 
   draft.enable()
 

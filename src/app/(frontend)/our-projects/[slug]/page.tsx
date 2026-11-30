@@ -38,7 +38,6 @@ type Args = {
 }
 
 export default async function ProjectDetailPage({ params: paramsPromise }: Args) {
-  const { isEnabled: draft } = await draftMode()
   const { slug = '' } = await paramsPromise
   const decodedSlug = decodeURIComponent(slug)
   const url = `/our-projects/${decodedSlug}`
@@ -73,7 +72,7 @@ export default async function ProjectDetailPage({ params: paramsPromise }: Args)
   return (
     <article className="pb-20">
       <PayloadRedirects disableNotFound url={url} />
-      {draft && <LivePreviewListener />}
+      <LivePreviewListener />
 
       {/* Project Hero */}
       <header className="relative bg-canopy-950 text-white py-20 md:py-28 overflow-hidden">
@@ -218,7 +217,7 @@ export default async function ProjectDetailPage({ params: paramsPromise }: Args)
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
   const project = await queryProjectBySlug({ slug: decodeURIComponent(slug) })
-  return generateMeta({ doc: project })
+  return generateMeta({ doc: project, collectionSlug: 'projects' })
 }
 
 const queryProjectBySlug = cache(async ({ slug }: { slug: string }) => {
