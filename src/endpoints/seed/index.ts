@@ -611,13 +611,18 @@ export const seed = async ({
   const ensureGalleryAlbum = async (albumTitle: string, imageUrls: string[]): Promise<string | null> => {
     if (!imageUrls.length) return null
     const albumSlug = toKebabCase(albumTitle)
+      .replace(/[^a-z0-9-]/g, '')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
     if (albumIdBySlug.has(albumSlug)) {
       return albumIdBySlug.get(albumSlug)!
     }
 
     const existing = await payload.find({
       collection: 'gallery-albums',
-      where: { slug: { equals: albumSlug } },
+      where: {
+        or: [{ slug: { equals: albumSlug } }, { title: { equals: albumTitle } }],
+      },
       limit: 1,
       depth: 0,
     })
