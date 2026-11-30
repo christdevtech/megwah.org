@@ -66,6 +66,7 @@ export default buildConfig({
   email: azureCommunicationEmailAdapter(),
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
+    transactionOptions: process.env.MONGODB_TRANSACTIONS === 'true' ? undefined : false,
   }),
   collections: [
     Pages,
