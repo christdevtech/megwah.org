@@ -292,8 +292,51 @@ export const seed = async ({
   // Fresh context object per operation so @payloadcms/plugin-cloud-storage never shares skipCloudStorage across calls
   const getCtx = () => ({ disableRevalidate: true })
 
-  // Media cache in memory + DB lookup with automatic self-healing for missing Azure blobs or 84-byte placeholders
+  // An Azure Blob upload + post-upload metadata update always takes >25ms; <=25ms means only the initial DB insert ran
+  const isMediaDocHealthy = (doc: {
+    filesize?: number | null
+    createdAt: string
+    updatedAt: string
+  }): boolean => {
+    const ageDiffMs = Math.abs(
+      new Date(doc.updatedAt).getTime() - new Date(doc.createdAt).getTime(),
+    )
+    return (doc.filesize ?? 0) > 250 && ageDiffMs > 25
+  }
+
+  // Pre-load all existing media in a single query so re-seeds resolve healthy files in 0ms without extra DB round-trips
   const mediaCache = new Map<string, string>()
+  const existingBySourceUrl = new Map<
+    string,
+    {
+      id: string
+      filename?: string | null
+      filesize?: number | null
+      alt?: string | null
+      sourceUrl?: string | null
+      createdAt: string
+      updatedAt: string
+    }
+  >()
+
+  const initialMediaScan = await payload.find({
+    collection: 'media',
+    limit: 500,
+    depth: 0,
+  })
+  for (const doc of initialMediaScan.docs) {
+    if (!doc.sourceUrl) continue
+    const rawKey = doc.sourceUrl.trim()
+    const normKey = rawKey.toLowerCase().endsWith('.pdf') ? rawKey : normalizeWpImageUrl(rawKey)
+    existingBySourceUrl.set(rawKey, doc)
+    if (!existingBySourceUrl.has(normKey) || isMediaDocHealthy(doc)) {
+      existingBySourceUrl.set(normKey, doc)
+    }
+    if (isMediaDocHealthy(doc)) {
+      mediaCache.set(rawKey, String(doc.id))
+      mediaCache.set(normKey, String(doc.id))
+    }
+  }
 
   const ensureMedia = async (url: string, alt: string, fallbackSlug: string): Promise<string> => {
     const rawTrimmed = decodeHtmlEntities(url).trim()
@@ -304,24 +347,25 @@ export const seed = async ({
       return mediaCache.get(normalized)!
     }
 
-    const existing = await payload.find({
-      collection: 'media',
-      where: {
-        or: [{ sourceUrl: { equals: normalized } }, { sourceUrl: { equals: rawTrimmed } }],
-      },
-      limit: 1,
-      depth: 0,
-    })
+    let existingDoc =
+      existingBySourceUrl.get(normalized) || existingBySourceUrl.get(rawTrimmed) || null
 
-    const existingDoc = existing.docs[0]
-    if (existingDoc) {
-      const isHealthy =
-        (existingDoc.filesize ?? 0) > 250 && existingDoc.updatedAt !== existingDoc.createdAt
-      if (isHealthy) {
-        const id = String(existingDoc.id)
-        mediaCache.set(normalized, id)
-        return id
-      }
+    if (!existingDoc) {
+      const existing = await payload.find({
+        collection: 'media',
+        where: {
+          or: [{ sourceUrl: { equals: normalized } }, { sourceUrl: { equals: rawTrimmed } }],
+        },
+        limit: 1,
+        depth: 0,
+      })
+      existingDoc = existing.docs[0] || null
+    }
+
+    if (existingDoc && isMediaDocHealthy(existingDoc)) {
+      const id = String(existingDoc.id)
+      mediaCache.set(normalized, id)
+      return id
     }
 
     const file = await fetchRemoteFile(normalized, fallbackSlug)
@@ -351,6 +395,7 @@ export const seed = async ({
       })
       const repairedId = String(repaired.id)
       mediaCache.set(normalized, repairedId)
+      mediaCache.set(rawTrimmed, repairedId)
       return repairedId
     }
 
@@ -369,6 +414,7 @@ export const seed = async ({
 
     const createdId = String(created.id)
     mediaCache.set(normalized, createdId)
+    mediaCache.set(rawTrimmed, createdId)
     return createdId
   }
 
@@ -489,10 +535,7 @@ export const seed = async ({
     const existingPartner = existing.docs[0]
     const existingLogo =
       existingPartner?.logo && typeof existingPartner.logo === 'object' ? existingPartner.logo : null
-    const hasHealthyLogo =
-      Boolean(existingLogo) &&
-      (existingLogo?.filesize ?? 0) > 250 &&
-      existingLogo?.updatedAt !== existingLogo?.createdAt
+    const hasHealthyLogo = Boolean(existingLogo) && isMediaDocHealthy(existingLogo!)
 
     const logoMediaId = hasHealthyLogo
       ? String(existingLogo!.id)
@@ -1587,15 +1630,15 @@ export const seed = async ({
   }
 
   // 14. Final self-healing sweep for any remaining media records missing Azure Blob binaries
-  const allMedia = await payload.find({
-    collection: 'media',
-    limit: 500,
-    depth: 0,
-  })
-  for (const doc of allMedia.docs) {
+  for (const doc of initialMediaScan.docs) {
     if (!doc.sourceUrl) continue
-    const isHealthy = (doc.filesize ?? 0) > 250 && doc.updatedAt !== doc.createdAt
-    if (!isHealthy) {
+    if (!isMediaDocHealthy(doc)) {
+      const rawKey = doc.sourceUrl.trim()
+      const normKey = rawKey.toLowerCase().endsWith('.pdf') ? rawKey : normalizeWpImageUrl(rawKey)
+      // If a legacy /2023/05/ 84-byte placeholder already has a healthy replacement under /2023/06/ or /2023/10/, repair this doc in place too
+      mediaCache.delete(rawKey)
+      mediaCache.delete(normKey)
+      existingBySourceUrl.set(normKey, doc)
       await ensureMedia(
         doc.sourceUrl,
         doc.alt || 'MegWah environmental conservation in Cameroon',

@@ -39,6 +39,6 @@ export async function GET(req: NextRequest) {
     : new URL(targetPath, req.nextUrl.origin).toString()
 
   const response = NextResponse.redirect(resolvedUrl, 307)
-  response.headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=600')
+  response.headers.set('Cache-Control', 'no-cache, must-revalidate')
   return response
 }
