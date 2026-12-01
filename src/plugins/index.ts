@@ -36,7 +36,7 @@ const generateURL: GenerateURL<{ slug?: string | null }> = ({ doc, collectionCon
 }
 
 const azureConnectionString = process.env.AZURE_STORAGE_CONNECTION_STRING
-const azureAccountBaseUrl = process.env.AZURE_STORAGE_ACCOUNT_BASEURL
+const azureAccountBaseUrl = process.env.AZURE_STORAGE_ACCOUNT_BASEURL?.replace(/\/$/, '')
 
 export const plugins: Plugin[] = [
   redirectsPlugin({
@@ -120,7 +120,14 @@ export const plugins: Plugin[] = [
     ? [
         azureStorage({
           collections: {
-            media: true,
+            media: azureAccountBaseUrl
+              ? {
+                  // Serve public media directly from Azure Blob Storage instead of proxying every image
+                  // through Node.js (/api/media/file/...), eliminating @azure/storage-blob AbortError
+                  // uncaughtExceptions when browsers cancel/finish image streams and cutting container CPU load.
+                  disablePayloadAccessControl: true,
+                }
+              : true,
           },
           allowContainerCreate: process.env.AZURE_STORAGE_ALLOW_CONTAINER_CREATE === 'true',
           baseURL: azureAccountBaseUrl || '',
