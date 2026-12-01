@@ -21,8 +21,6 @@ export const HeroCarousel: React.FC<Page['hero']> = ({ slides }) => {
 
   if (!validSlides.length) return null
 
-  const currentSlide = validSlides[activeIndex] || validSlides[0]
-
   return (
     <section className="relative min-h-[560px] md:min-h-[680px] w-full overflow-hidden bg-canopy-950 text-white flex items-center">
       {validSlides.map((slide, idx) => (
@@ -47,34 +45,54 @@ export const HeroCarousel: React.FC<Page['hero']> = ({ slides }) => {
       ))}
 
       <div className="container relative z-10 py-20 md:py-28">
-        <div className="max-w-3xl">
-          {currentSlide.eyebrow && (
-            <span className="inline-flex items-center gap-2 rounded-full bg-leaf-400/20 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-leaf-400 ring-1 ring-leaf-400/35 mb-5">
-              <span className="h-1.5 w-1.5 rounded-full bg-leaf-400" />
-              {currentSlide.eyebrow}
-            </span>
-          )}
+        {/* CSS Grid overlay locks the hero height to the tallest slide across all viewports (zero layout shift) */}
+        <div className="grid max-w-3xl">
+          {validSlides.map((slide, idx) => {
+            const isActive = idx === activeIndex
+            const HeadingTag = isActive ? 'h1' : 'p'
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
-            {currentSlide.title}
-          </h1>
+            return (
+              <div
+                key={slide.id || idx}
+                aria-hidden={!isActive}
+                inert={!isActive || undefined}
+                className={cn(
+                  'col-start-1 row-start-1 flex flex-col justify-center transition-opacity duration-700',
+                  isActive
+                    ? 'opacity-100 visible z-10 pointer-events-auto'
+                    : 'opacity-0 invisible z-0 pointer-events-none select-none',
+                )}
+              >
+                {slide.eyebrow && (
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full bg-leaf-400/20 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-leaf-400 ring-1 ring-leaf-400/35 mb-5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-leaf-400" />
+                    {slide.eyebrow}
+                  </span>
+                )}
 
-          {currentSlide.subtitle && (
-            <p className="mt-5 text-base sm:text-lg md:text-xl text-white/85 leading-relaxed max-w-2xl">
-              {currentSlide.subtitle}
-            </p>
-          )}
+                <HeadingTag className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+                  {slide.title}
+                </HeadingTag>
 
-          {currentSlide.link && (
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <CMSLink
-                {...currentSlide.link}
-                appearance={currentSlide.link.appearance || 'default'}
-                size="lg"
-                className="rounded-full bg-leaf-400 hover:bg-leaf-500 text-canopy-950 dark:bg-leaf-400 dark:hover:bg-leaf-500 dark:text-canopy-950 font-extrabold px-7 shadow-lg"
-              />
-            </div>
-          )}
+                {slide.subtitle && (
+                  <p className="mt-5 text-base sm:text-lg md:text-xl text-white/85 leading-relaxed max-w-2xl">
+                    {slide.subtitle}
+                  </p>
+                )}
+
+                {slide.link && (
+                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                    <CMSLink
+                      {...slide.link}
+                      appearance={slide.link.appearance || 'default'}
+                      size="lg"
+                      className="rounded-full bg-leaf-400 hover:bg-leaf-500 text-canopy-950 dark:bg-leaf-400 dark:hover:bg-leaf-500 dark:text-canopy-950 font-extrabold px-7 shadow-lg"
+                    />
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
 
         {validSlides.length > 1 && (
