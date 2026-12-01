@@ -4,6 +4,8 @@ import { getPayload } from 'payload'
 import type { Media } from '@/payload-types'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 
+export const dynamic = 'force-dynamic'
+
 /**
  * Dynamic favicon endpoint serving the CMS-configured SiteSettings.favicon
  * (with fallback to SiteSettings.logo or /favicon.ico) for both the frontend and /admin.

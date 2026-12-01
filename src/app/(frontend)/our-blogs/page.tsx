@@ -8,7 +8,7 @@ import { PageBannerHero } from '@/heros/PageBanner'
 import { SectionShell } from '@/components/megwah/SectionShell'
 import { BlogsFilterClient } from './BlogsFilterClient'
 
-export const revalidate = 600
+export const dynamic = 'force-dynamic'
 
 export default async function OurBlogsPage() {
   let posts: Post[] = []

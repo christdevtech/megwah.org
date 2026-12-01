@@ -26,6 +26,8 @@ const displaySans = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700', '800'],
 })
 
+export const dynamic = 'force-dynamic'
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [{ isEnabled }, siteSettings] = await Promise.all([
     draftMode(),

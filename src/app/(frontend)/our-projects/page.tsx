@@ -9,7 +9,7 @@ import { SectionShell } from '@/components/megwah/SectionShell'
 import { ProjectsGridClient } from './ProjectsGridClient'
 import { MEGWAH_PILLARS, MEGWAH_PROJECTS } from '@/endpoints/seed/megwahData'
 
-export const revalidate = 600
+export const dynamic = 'force-dynamic'
 
 export default async function OurProjectsPage() {
   let projects: Project[] = []

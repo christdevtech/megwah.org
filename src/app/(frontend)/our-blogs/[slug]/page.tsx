@@ -17,22 +17,7 @@ import { formatAuthors } from '@/utilities/formatAuthors'
 import { formatDateTime } from '@/utilities/formatDateTime'
 import { generateMeta } from '@/utilities/generateMeta'
 
-export async function generateStaticParams() {
-  try {
-    const payload = await getPayload({ config: configPromise })
-    const posts = await payload.find({
-      collection: 'posts',
-      draft: false,
-      limit: 500,
-      overrideAccess: false,
-      pagination: false,
-      select: { slug: true },
-    })
-    return posts.docs.map(({ slug }) => ({ slug: slug || '' })).filter((p) => Boolean(p.slug))
-  } catch {
-    return []
-  }
-}
+export const dynamic = 'force-dynamic'
 
 type Args = {
   params: Promise<{ slug?: string }>

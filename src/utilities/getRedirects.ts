@@ -1,8 +1,8 @@
+import { cache } from 'react'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
-import { unstable_cache } from 'next/cache'
 
-export async function getRedirects(depth = 1) {
+export const getRedirects = cache(async (depth = 1) => {
   try {
     const payload = await getPayload({ config: configPromise })
 
@@ -17,14 +17,11 @@ export async function getRedirects(depth = 1) {
   } catch {
     return []
   }
-}
+})
 
 /**
- * Returns a unstable_cache function mapped with the cache tag for 'redirects'.
- *
- * Cache all redirects together to avoid multiple fetches.
+ * Per-request memoized redirects fetcher (via React `cache()`).
  */
-export const getCachedRedirects = () =>
-  unstable_cache(async () => getRedirects(), ['redirects'], {
-    tags: ['redirects'],
-  })
+export const getCachedRedirects = () => {
+  return async () => getRedirects()
+}

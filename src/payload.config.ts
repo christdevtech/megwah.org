@@ -79,7 +79,7 @@ export default buildConfig({
     url: process.env.DATABASE_URL || '',
     transactionOptions: process.env.MONGODB_TRANSACTIONS === 'true' ? undefined : false,
     connectOptions: {
-      serverSelectionTimeoutMS: Number(process.env.MONGODB_CONNECT_TIMEOUT_MS || 5000),
+      serverSelectionTimeoutMS: Number(process.env.MONGODB_CONNECT_TIMEOUT_MS || 15000),
     },
   }),
   collections: [

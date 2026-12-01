@@ -16,22 +16,7 @@ import { ProjectCard } from '@/components/megwah/ProjectCard'
 import { Button } from '@/components/ui/button'
 import { generateMeta } from '@/utilities/generateMeta'
 
-export async function generateStaticParams() {
-  try {
-    const payload = await getPayload({ config: configPromise })
-    const projects = await payload.find({
-      collection: 'projects',
-      draft: false,
-      limit: 200,
-      overrideAccess: false,
-      pagination: false,
-      select: { slug: true },
-    })
-    return projects.docs.map(({ slug }) => ({ slug: slug || '' })).filter((p) => Boolean(p.slug))
-  } catch {
-    return []
-  }
-}
+export const dynamic = 'force-dynamic'
 
 type Args = {
   params: Promise<{ slug?: string }>

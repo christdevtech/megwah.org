@@ -15,22 +15,7 @@ import { getMediaUrl } from '@/utilities/getMediaUrl'
 import { generateMeta } from '@/utilities/generateMeta'
 import { REPORT_2023_2024_PDF_URL } from '@/endpoints/seed/megwahData'
 
-export async function generateStaticParams() {
-  try {
-    const payload = await getPayload({ config: configPromise })
-    const reports = await payload.find({
-      collection: 'reports',
-      draft: false,
-      limit: 100,
-      overrideAccess: false,
-      pagination: false,
-      select: { slug: true },
-    })
-    return reports.docs.map(({ slug }) => ({ slug: slug || '' })).filter((r) => Boolean(r.slug))
-  } catch {
-    return []
-  }
-}
+export const dynamic = 'force-dynamic'
 
 type Args = {
   params: Promise<{ slug?: string }>
