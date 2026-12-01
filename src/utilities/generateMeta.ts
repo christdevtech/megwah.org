@@ -1,24 +1,9 @@
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
 
 import type { Config, Media, Page, Post, Project, Report } from '../payload-types'
 import { getCachedGlobal } from './getGlobals'
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
-
-const resolveActiveOrigin = async (): Promise<string> => {
-  try {
-    const h = await headers()
-    const host = h.get('x-forwarded-host') || h.get('host')
-    if (host) {
-      const proto = h.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https')
-      return `${proto}://${host}`
-    }
-  } catch {
-    // Static generation fallback when request headers are unavailable
-  }
-  return getServerSideURL()
-}
 
 const toAbsoluteUrl = (pathOrUrl: string, origin: string): string => {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl
@@ -78,10 +63,8 @@ export const generateMeta = async (args: {
   collectionSlug?: 'pages' | 'posts' | 'projects' | 'reports'
 }): Promise<Metadata> => {
   const { doc, collectionSlug } = args
-  const [origin, siteSettings] = await Promise.all([
-    resolveActiveOrigin(),
-    getCachedGlobal('site-settings', 1)(),
-  ])
+  const origin = getServerSideURL()
+  const siteSettings = await getCachedGlobal('site-settings', 1)()
 
   const pageHeroMedia =
     doc && 'hero' in doc && doc.hero

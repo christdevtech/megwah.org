@@ -1,12 +1,17 @@
 import canUseDOM from './canUseDOM'
 
 export const getServerSideURL = () => {
-  return (
+  // Read process.env dynamically via bracket notation so Next.js doesn't inline the Docker build-time ARG
+  const runtimeEnv = typeof process !== 'undefined' ? process.env : undefined
+  const url =
+    runtimeEnv?.['SERVER_URL'] ||
+    runtimeEnv?.['NEXT_PUBLIC_SERVER_URL'] ||
     process.env.NEXT_PUBLIC_SERVER_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : 'http://localhost:3000')
-  )
+
+  return url.replace(/\/$/, '')
 }
 
 export const getClientSideURL = () => {
