@@ -1,10 +1,11 @@
 import React from 'react'
 import type { Form as FormType } from '@payloadcms/plugin-form-builder/types'
-import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 
 import type { ContactDirectoryBlock as ContactDirectoryBlockProps } from '@/payload-types'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { SectionShell } from '@/components/megwah/SectionShell'
+import { SocialLinksList } from '@/components/megwah/SocialLinksList'
 import { FormBlock } from '@/blocks/Form/Component'
 
 export const ContactDirectoryBlockComponent: React.FC<ContactDirectoryBlockProps> = async ({
@@ -22,22 +23,9 @@ export const ContactDirectoryBlockComponent: React.FC<ContactDirectoryBlockProps
   const primaryPhone = siteSettings?.primaryPhone || '+237 675 970 806'
   const secondaryPhone = siteSettings?.secondaryPhone || '+237 680 528 108'
   const email = siteSettings?.email || 'info@megwah.org'
-  const whatsappDigits = (siteSettings?.whatsappNumber || '237680528108').replace(/\D/g, '')
   const mapUrl =
     siteSettings?.googleMapsEmbedUrl ||
     'https://www.google.com/maps/embed?origin=mfe&pb=!1m4!2m1!1sSosoloso,+molyko,+Buea!5e0!6i12'
-
-  const socials = siteSettings?.socialLinks?.length
-    ? siteSettings.socialLinks
-    : [
-        { platform: 'facebook', label: 'Facebook', url: 'https://web.facebook.com/megwah.org/' },
-        {
-          platform: 'youtube',
-          label: 'YouTube',
-          url: 'https://www.youtube.com/channel/UCa-gmb-ZDsG9fIuMrh6g4Yw',
-        },
-        { platform: 'whatsapp', label: 'WhatsApp', url: `https://wa.me/${whatsappDigits}` },
-      ]
 
   const populatedForm =
     typeof contactForm === 'object' && contactForm ? (contactForm as unknown as FormType) : null
@@ -97,21 +85,7 @@ export const ContactDirectoryBlockComponent: React.FC<ContactDirectoryBlockProps
 
           <div className="rounded-2xl bg-canopy-900 text-white p-6 space-y-4">
             <h3 className="text-base font-bold">Connect With Us Online</h3>
-            <div className="flex flex-wrap gap-2.5">
-              {socials.map((s, idx) => (
-                <a
-                  key={idx}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-leaf-400 hover:text-canopy-950 px-4 py-2 text-xs font-bold transition-colors"
-                >
-                  {s.platform === 'whatsapp' && <MessageCircle className="h-3.5 w-3.5" />}
-                  {s.label}
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              ))}
-            </div>
+            <SocialLinksList socialLinks={siteSettings?.socialLinks} variant="pill" />
           </div>
         </div>
 

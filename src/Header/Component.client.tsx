@@ -17,7 +17,7 @@ import {
 import type { Header, Media, Project, Report, SiteSetting } from '@/payload-types'
 import { Logo } from '@/components/Logo/Logo'
 import { CMSLink } from '@/components/Link'
-import { MegwahIcon } from '@/components/megwah/icons/MegwahIcon'
+import { SocialLinksList } from '@/components/megwah/SocialLinksList'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/utilities/ui'
 
@@ -80,16 +80,6 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
   const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
   const email = siteSettings?.email || 'info@megwah.org'
   const cityLabel = siteSettings?.cityLabel || 'Molyko, Buea'
-  const socials = siteSettings?.socialLinks?.length
-    ? siteSettings.socialLinks
-    : [
-        { platform: 'facebook', label: 'Facebook', url: 'https://web.facebook.com/megwah.org/' },
-        {
-          platform: 'youtube',
-          label: 'YouTube',
-          url: 'https://www.youtube.com/channel/UCa-gmb-ZDsG9fIuMrh6g4Yw',
-        },
-      ]
 
   const hasCmsNav = Boolean(data?.navItems && data.navItems.length > 0)
   const logoMedia = (siteSettings?.logo as Media | undefined) || null
@@ -129,22 +119,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
                 <span className="hidden lg:inline text-[11px] font-medium text-leaf-400">
                   UNEP & UN ECOSOC Accredited
                 </span>
-                <div className="flex items-center gap-2.5">
-                  {socials.map((s, idx) => (
-                    <a
-                      key={idx}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={s.label}
-                      title={s.label}
-                      className="inline-flex items-center gap-1.5 font-semibold hover:text-leaf-400 transition-colors"
-                    >
-                      <MegwahIcon name={s.platform} fallback="globe" className="h-3.5 w-3.5" />
-                      <span className="sr-only sm:not-sr-only">{s.label}</span>
-                    </a>
-                  ))}
-                </div>
+                <SocialLinksList socialLinks={siteSettings?.socialLinks} variant="compact" />
               </div>
             </div>
           </div>
@@ -536,21 +511,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
               </a>
             </div>
 
-            <div className="flex items-center gap-2">
-              {socials.map((s, idx) => (
-                <a
-                  key={idx}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  title={s.label}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-canopy-800 hover:text-white dark:hover:bg-leaf-400 dark:hover:text-canopy-950 transition-colors"
-                >
-                  <MegwahIcon name={s.platform} fallback="globe" className="h-3.5 w-3.5" />
-                </a>
-              ))}
-            </div>
+            <SocialLinksList socialLinks={siteSettings?.socialLinks} variant="surface-circle" />
 
             <Button asChild className="w-full rounded-full font-bold shadow-sm">
               <Link href={ctaHref} onClick={() => setMobileOpen(false)}>

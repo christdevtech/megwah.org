@@ -6,7 +6,7 @@ import type { Media } from '@/payload-types'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
-import { MegwahIcon } from '@/components/megwah/icons/MegwahIcon'
+import { SocialLinksList } from '@/components/megwah/SocialLinksList'
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 
 const FALLBACK_SUPPORT_LINKS = [
@@ -33,16 +33,6 @@ export async function Footer() {
   const primaryPhone = siteSettings?.primaryPhone || '+237 675 970 806'
   const secondaryPhone = siteSettings?.secondaryPhone || '+237 680 528 108'
   const email = siteSettings?.email || 'info@megwah.org'
-  const socials = siteSettings?.socialLinks?.length
-    ? siteSettings.socialLinks
-    : [
-        { platform: 'facebook', label: 'Facebook', url: 'https://web.facebook.com/megwah.org/' },
-        {
-          platform: 'youtube',
-          label: 'YouTube',
-          url: 'https://www.youtube.com/channel/UCa-gmb-ZDsG9fIuMrh6g4Yw',
-        },
-      ]
   const currentYear = new Date().getFullYear()
 
   return (
@@ -67,23 +57,11 @@ export async function Footer() {
             </span>
           </div>
 
-          {socials.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2.5 pt-1" aria-label="Social media links">
-              {socials.map((s, idx) => (
-                <a
-                  key={idx}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  title={s.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-canopy-950/50 text-white/90 ring-1 ring-white/15 hover:bg-leaf-500 hover:text-canopy-950 hover:ring-leaf-500 transition-colors"
-                >
-                  <MegwahIcon name={s.platform} fallback="globe" className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-          )}
+          <SocialLinksList
+            socialLinks={siteSettings?.socialLinks}
+            variant="circle"
+            className="pt-1"
+          />
         </div>
 
         {/* Column 2: Contact Information */}
