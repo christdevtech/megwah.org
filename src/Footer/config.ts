@@ -48,7 +48,7 @@ export const Footer: GlobalConfig = {
         {
           name: 'copyrightText',
           type: 'text',
-          defaultValue: 'MegWah – My Earth. All rights reserved.',
+          defaultValue: 'Meg Wah – My Earth. All rights reserved.',
           admin: { width: '50%' },
         },
         {

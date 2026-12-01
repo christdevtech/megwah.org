@@ -50,7 +50,7 @@ export const AccreditationVideo: Block = {
         {
           name: 'videoTitle',
           type: 'text',
-          defaultValue: 'Ako Peter – MegWah, Cameroon',
+          defaultValue: 'Ako Peter – Meg Wah, Cameroon',
           admin: { width: '60%' },
         },
       ],

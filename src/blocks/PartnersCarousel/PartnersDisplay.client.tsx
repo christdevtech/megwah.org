@@ -2,12 +2,14 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play } from 'lucide-react'
+import { isDarkColor } from '@/fields/color/presets'
 import { cn } from '@/utilities/ui'
 
 export interface PartnerItem {
   name: string
   href: string
   logoSrc: string | null
+  backgroundColor?: string | null
 }
 
 export interface PartnersDisplayProps {
@@ -25,35 +27,56 @@ export interface PartnersDisplayProps {
 const PartnerCard: React.FC<{ partner: PartnerItem; className?: string }> = ({
   partner,
   className,
-}) => (
-  <a
-    href={partner.href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className={cn(
-      'group relative flex flex-col items-center justify-center rounded-2xl border border-border bg-white dark:bg-card p-6 h-36 shadow-xs hover:-translate-y-0.5 hover:shadow-md hover:border-leaf-600/50 transition-all',
-      className,
-    )}
-  >
-    {partner.logoSrc ? (
-      /* eslint-disable-next-line @next/next/no-img-element */
-      <img
-        src={partner.logoSrc}
-        alt={partner.name}
-        loading="lazy"
-        className="max-h-16 max-w-[170px] object-contain transition-transform duration-300 group-hover:scale-105 dark:brightness-105"
-      />
-    ) : (
-      <span className="text-center text-sm font-bold text-canopy-900 dark:text-white">
+}) => {
+  const bgHex = partner.backgroundColor || '#ffffff'
+  const darkSurface = isDarkColor(bgHex)
+
+  return (
+    <a
+      href={partner.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ backgroundColor: bgHex }}
+      className={cn(
+        'group relative flex flex-col items-center justify-center rounded-2xl border p-6 h-36 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all',
+        darkSurface
+          ? 'border-white/15 hover:border-leaf-400/70'
+          : 'border-border hover:border-leaf-600/50',
+        className,
+      )}
+    >
+      {partner.logoSrc ? (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={partner.logoSrc}
+          alt={partner.name}
+          loading="lazy"
+          className="max-h-16 max-w-[170px] object-contain transition-transform duration-300 group-hover:scale-105"
+        />
+      ) : (
+        <span
+          className={cn(
+            'text-center text-sm font-bold',
+            darkSurface ? 'text-white' : 'text-canopy-900',
+          )}
+        >
+          {partner.name}
+        </span>
+      )}
+      <span
+        className={cn(
+          'mt-2.5 text-[11px] font-semibold inline-flex items-center gap-1 text-center line-clamp-1 transition-colors',
+          darkSurface
+            ? 'text-white/80 group-hover:text-leaf-400'
+            : 'text-canopy-900/70 group-hover:text-canopy-900',
+        )}
+      >
         {partner.name}
+        <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
       </span>
-    )}
-    <span className="mt-2.5 text-[11px] font-semibold text-muted-foreground group-hover:text-canopy-800 dark:group-hover:text-leaf-400 inline-flex items-center gap-1 text-center line-clamp-1">
-      {partner.name}
-      <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-    </span>
-  </a>
-)
+    </a>
+  )
+}
 
 export const PartnersDisplayClient: React.FC<PartnersDisplayProps> = ({
   items,

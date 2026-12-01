@@ -3,6 +3,7 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { colorField } from '@/fields/color'
 
 export const Partners: CollectionConfig = {
   slug: 'partners',
@@ -35,6 +36,17 @@ export const Partners: CollectionConfig = {
       relationTo: 'media',
       required: true,
     },
+    colorField({
+      name: 'logoBackgroundColor',
+      label: 'Logo Card Background Color',
+      defaultValue: '#ffffff',
+      overrides: {
+        admin: {
+          description:
+            'Choose a background color for this partner’s logo card (defaults to Pure White; use a dark shade for white transparent logos).',
+        },
+      },
+    }),
     {
       name: 'websiteUrl',
       type: 'text',

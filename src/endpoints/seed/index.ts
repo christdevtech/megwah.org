@@ -288,7 +288,7 @@ export const seed = async ({
   payload: Payload
   req?: PayloadRequest
 }): Promise<void> => {
-  payload.logger.info('Starting MegWah (megwah.org) WordPress -> Payload CMS migration & seed...')
+  payload.logger.info('Starting Meg Wah (megwah.org) WordPress -> Payload CMS migration & seed...')
   // Fresh context object per operation so @payloadcms/plugin-cloud-storage never shares skipCloudStorage across calls
   const getCtx = () => ({ disableRevalidate: true })
 
@@ -385,7 +385,7 @@ export const seed = async ({
         id: existingDoc.id,
         context: getCtx(),
         data: {
-          alt: alt || existingDoc.alt || 'MegWah environmental conservation in Cameroon',
+          alt: alt || existingDoc.alt || 'Meg Wah environmental conservation in Cameroon',
           sourceUrl: normalized,
         },
         file: {
@@ -403,7 +403,7 @@ export const seed = async ({
       collection: 'media',
       context: getCtx(),
       data: {
-        alt: alt || 'MegWah environmental conservation in Cameroon',
+        alt: alt || 'Meg Wah environmental conservation in Cameroon',
         sourceUrl: normalized,
       },
       file: {
@@ -451,7 +451,7 @@ export const seed = async ({
         name,
         roleTitle,
         roles: ['editor'],
-        password: `MegWah!${Math.random().toString(36).slice(2, 10)}A1`,
+        password: `Meg Wah!${Math.random().toString(36).slice(2, 10)}A1`,
       },
     })
     return String(created.id)
@@ -466,32 +466,32 @@ export const seed = async ({
   payload.logger.info('— Uploading brand logos and core hero photographs...')
   const logoId = await ensureMedia(
     'https://megwah.org/wp-content/uploads/2023/04/megwah-logo.jpg',
-    'MegWah – My Earth Logo',
+    'Meg Wah – My Earth Logo',
     'megwah-logo',
   )
   const faviconId = await ensureMedia(
     'https://megwah.org/wp-content/uploads/2023/05/cropped-cropped-Logo11-1.png',
-    'MegWah Emblem',
+    'Meg Wah Emblem',
     'megwah-favicon',
   )
   const homeSlide1Id = await ensureMedia(
     'https://megwah.org/wp-content/uploads/2023/05/Home2edited.jpg',
-    'MegWah Eco-Camp youth outdoor learning in Cameroon',
+    'Meg Wah Eco-Camp youth outdoor learning in Cameroon',
     'home-hero-1',
   )
   const homeSlide2Id = await ensureMedia(
     'https://megwah.org/wp-content/uploads/2023/06/Gp-pic-LWC-scaled.jpg',
-    'MegWah Young Environmental Ambassadors group photograph',
+    'Meg Wah Young Environmental Ambassadors group photograph',
     'home-hero-2',
   )
   const homeSlide3Id = await ensureMedia(
     'https://megwah.org/wp-content/uploads/2023/06/IMG_20220726_123440-scaled.jpg',
-    'MegWah community tree planting and agroforestry action',
+    'Meg Wah community tree planting and agroforestry action',
     'home-hero-3',
   )
   const bgPhoto1Id = await ensureMedia(
     'https://megwah.org/wp-content/uploads/2023/06/IMG_20220726_130927.jpg',
-    'MegWah Eco-School field workshop with children',
+    'Meg Wah Eco-School field workshop with children',
     'pillar-photo-2',
   )
   const bgPhoto2Id = await ensureMedia(
@@ -699,7 +699,7 @@ export const seed = async ({
   }
 
   // 7. Migrate All 11 Projects + Shared Filterable Gallery Albums
-  payload.logger.info('— Migrating all 11 MegWah projects & deduplicating photo albums...')
+  payload.logger.info('— Migrating all 11 Meg Wah projects & deduplicating photo albums...')
   const redirectPairs: Array<{ from: string; to: string }> = [
     { from: '/portfolio', to: '/our-projects' },
     { from: '/portfolio/', to: '/our-projects' },
@@ -798,7 +798,7 @@ export const seed = async ({
       legacySlug: `/${projMeta.slug}`,
       publishedAt: wpPage?.date || new Date().toISOString(),
       meta: {
-        title: `${projMeta.title} | MegWah – My Earth`,
+        title: `${projMeta.title} | Meg Wah – My Earth`,
         description: projMeta.summary,
         image: featuredImageId,
       },
@@ -832,7 +832,7 @@ export const seed = async ({
   const wpReportPage = wpPagesBySlug.get('activities-report-2023-2024')
   const reportPdfId = await ensureMedia(
     REPORT_2023_2024_PDF_URL,
-    'MegWah Activities Report 2023–2024 PDF',
+    'Meg Wah Activities Report 2023–2024 PDF',
     'megwah-activity-report-2023-2024',
   )
   const reportGalleries = wpReportPage
@@ -859,18 +859,18 @@ export const seed = async ({
     pdfDocument: reportPdfId,
     coverImage: homeSlide2Id,
     summary:
-      'Comprehensive annual review of MegWah’s reforestation, Eco-School, youth climate leadership, clean water (WASH), and policy advocacy milestones across Cameroon during 2023–2024.',
+      'Comprehensive annual review of Meg Wah’s reforestation, Eco-School, youth climate leadership, clean water (WASH), and policy advocacy milestones across Cameroon during 2023–2024.',
     content: plainTextParagraphsToLexical([
-      'Explore MegWah’s 2023–2024 Activities Report detailing grassroots conservation achievements, youth leadership cohorts, community orchard harvests, and partnership impact across Cameroon.',
+      'Explore Meg Wah’s 2023–2024 Activities Report detailing grassroots conservation achievements, youth leadership cohorts, community orchard harvests, and partnership impact across Cameroon.',
       'Download the full illustrated PDF report above or browse field highlights from our 2023–2024 community interventions below.',
     ]),
     galleryAlbums: reportAlbumIds,
     showInNav: true,
     publishedAt: wpReportPage?.date || '2024-12-15T12:00:00.000Z',
     meta: {
-      title: 'Meg Wah Activities Report for 2023/2024 | MegWah – My Earth',
+      title: 'Meg Wah Activities Report for 2023/2024 | Meg Wah – My Earth',
       description:
-        'Comprehensive annual review of MegWah’s reforestation, Eco-School, youth climate leadership, clean water (WASH), and policy advocacy milestones across Cameroon during 2023–2024.',
+        'Comprehensive annual review of Meg Wah’s reforestation, Eco-School, youth climate leadership, clean water (WASH), and policy advocacy milestones across Cameroon during 2023–2024.',
       image: homeSlide2Id,
     },
   }
@@ -912,7 +912,7 @@ export const seed = async ({
             },
             content: {
               rendered:
-                '<p>On World Humanitarian Day, MegWah celebrates frontline volunteers and community leaders working tirelessly to protect both human dignity and the natural ecosystems communities depend upon.</p>',
+                '<p>On World Humanitarian Day, Meg Wah celebrates frontline volunteers and community leaders working tirelessly to protect both human dignity and the natural ecosystems communities depend upon.</p>',
             },
           },
         ]
@@ -970,7 +970,7 @@ export const seed = async ({
       legacyUrl: legacyPath,
       publishedAt: new Date(wpPost.date).toISOString(),
       meta: {
-        title: `${cleanTitle} | MegWah – My Earth`,
+        title: `${cleanTitle} | Meg Wah – My Earth`,
         description: cleanExcerpt,
         image: heroMediaId,
       },
@@ -1025,7 +1025,7 @@ export const seed = async ({
       confirmationMessage: makeConfirmationLexical(confirmHeading, confirmBody),
       emails: [
         {
-          emailFrom: `"MegWah Website" <${senderEmail}>`,
+          emailFrom: `"Meg Wah Website" <${senderEmail}>`,
           emailTo: notificationEmail,
           subject: `${subjectPrefix}: {{subject}}`,
           message: makeConfirmationLexical(
@@ -1100,16 +1100,16 @@ export const seed = async ({
     upsertForm(
       'Contact Form',
       'Send Message',
-      'Thank you for reaching out to MegWah!',
+      'Thank you for reaching out to Meg Wah!',
       'Our team in Buea has received your message and will respond shortly.',
-      '[MegWah Contact]',
+      '[Meg Wah Contact]',
     ),
     upsertForm(
       'Volunteer & Partnership Form',
       'Submit Application',
-      'Thank you for volunteering with MegWah!',
+      'Thank you for volunteering with Meg Wah!',
       'We appreciate your commitment to environmental stewardship in Cameroon. Our programs coordinator will be in touch soon.',
-      '[MegWah Volunteer]',
+      '[Meg Wah Volunteer]',
     ),
   ])
 
@@ -1143,7 +1143,7 @@ export const seed = async ({
   }
 
   const homePageId = await upsertPage('home', {
-    title: 'MegWah – My Earth',
+    title: 'Meg Wah – My Earth',
     slug: 'home',
     _status: 'published',
     hero: {
@@ -1203,7 +1203,7 @@ export const seed = async ({
           { label: '501(c)(3) Fiscal Sponsorship via Omprakash' },
         ],
         youtubeVideoId: 'LqduBTdtKII',
-        videoTitle: 'Ako Peter – MegWah, Cameroon',
+        videoTitle: 'Ako Peter – Meg Wah, Cameroon',
         videoThumbnail: homeSlide2Id,
         enableStickyMiniPlayer: true,
       },
@@ -1214,7 +1214,7 @@ export const seed = async ({
         leadParagraph:
           'According to UN FAO assessments, Cameroon has lost millions of hectares of vital forest cover over recent decades due to unsustainable logging, agricultural expansion, and climate stress—threatening biodiversity, clean water, and rural livelihoods.',
         secondaryParagraph:
-          'MegWah responds by empowering communities, children, and youth through four integrated operational pillars:',
+          'Meg Wah responds by empowering communities, children, and youth through four integrated operational pillars:',
         primaryImage: homeSlide3Id,
         secondaryImage: bgPhoto1Id,
         pillars: MEGWAH_PILLARS.map((p) => ({
@@ -1251,7 +1251,7 @@ export const seed = async ({
       },
     ],
     meta: {
-      title: 'MegWah – My Earth | UNEP-Accredited Environmental Conservation in Cameroon',
+      title: 'Meg Wah – My Earth | UNEP-Accredited Environmental Conservation in Cameroon',
       description:
         'Empowering communities, children, and youth in Cameroon through Eco-Schools, youth leadership, reforestation, WASH, and environmental policy advocacy.',
       image: homeSlide1Id,
@@ -1265,7 +1265,7 @@ export const seed = async ({
     hero: {
       type: 'pageBanner',
       eyebrow: 'Who We Are',
-      heading: 'About MegWah (My Earth)',
+      heading: 'About Meg Wah (My Earth)',
       subheading:
         'A grassroots Cameroonian movement accredited by UNEP and UN ECOSOC—building a future where humans live and thrive in harmony with nature.',
       media: homeSlide1Id,
@@ -1342,9 +1342,9 @@ export const seed = async ({
       },
     ],
     meta: {
-      title: 'About Us | MegWah – My Earth',
+      title: 'About Us | Meg Wah – My Earth',
       description:
-        'Learn about MegWah’s vision, mission, strategic objectives, UNEP & UN ECOSOC accreditations, and core conservation activities in Cameroon.',
+        'Learn about Meg Wah’s vision, mission, strategic objectives, UNEP & UN ECOSOC accreditations, and core conservation activities in Cameroon.',
       image: homeSlide1Id,
     },
   })
@@ -1358,7 +1358,7 @@ export const seed = async ({
       eyebrow: 'Join the Movement',
       heading: 'Partner With Us',
       subheading:
-        'Fund urgent community infrastructure, become a global MegWah Ambassador, volunteer your skills, or make a tax-deductible contribution.',
+        'Fund urgent community infrastructure, become a global Meg Wah Ambassador, volunteer your skills, or make a tax-deductible contribution.',
       media: homeSlide3Id,
       links: [
         {
@@ -1381,7 +1381,7 @@ export const seed = async ({
         showAmbassadorBanner: true,
         ambassadorHeading: 'Become a Meg Wah Ambassador',
         ambassadorDescription:
-          'Are you passionate about grassroots climate justice and biodiversity conservation? Represent MegWah in your city, university, or organization to help mobilize partnerships and global awareness.',
+          'Are you passionate about grassroots climate justice and biodiversity conservation? Represent Meg Wah in your city, university, or organization to help mobilize partnerships and global awareness.',
         ambassadorLink: {
           type: 'custom',
           appearance: 'default',
@@ -1392,7 +1392,7 @@ export const seed = async ({
       {
         blockType: 'volunteerDonateSplit',
         sectionHeading: 'Become a Volunteer or Make a Donation',
-        volunteerHeading: 'Volunteer With MegWah',
+        volunteerHeading: 'Volunteer With Meg Wah',
         volunteerIntro:
           'We welcome passionate volunteers at home in Cameroon and internationally across agroforestry, environmental education, communications, research, and GIS.',
         volunteerForm: volunteerFormId,
@@ -1402,9 +1402,9 @@ export const seed = async ({
       },
     ],
     meta: {
-      title: 'Partner With Us — Volunteer, Fund Needs & Donate | MegWah',
+      title: 'Partner With Us — Volunteer, Fund Needs & Donate | Meg Wah',
       description:
-        'Support MegWah’s priority community water and demonstration farm appeals, volunteer in Cameroon or remotely, or donate via Omprakash 501(c)(3).',
+        'Support Meg Wah’s priority community water and demonstration farm appeals, volunteer in Cameroon or remotely, or donate via Omprakash 501(c)(3).',
       image: homeSlide3Id,
     },
   })
@@ -1433,9 +1433,9 @@ export const seed = async ({
       },
     ],
     meta: {
-      title: 'Contact Us | MegWah – My Earth',
+      title: 'Contact Us | Meg Wah – My Earth',
       description:
-        'Contact MegWah (My Earth) at Kawah Street, Bomaka – Buea, South West Region, Cameroon by phone, email, or WhatsApp.',
+        'Contact Meg Wah (My Earth) at Kawah Street, Bomaka – Buea, South West Region, Cameroon by phone, email, or WhatsApp.',
       image: bgPhoto2Id,
     },
   })
@@ -1447,7 +1447,7 @@ export const seed = async ({
     hero: {
       type: 'pageBanner',
       eyebrow: 'Every Seed Counts',
-      heading: 'Donate to MegWah (My Earth)',
+      heading: 'Donate to Meg Wah (My Earth)',
       subheading:
         'Power youth-led reforestation, clean water access, Eco-Schools, and biodiversity protection in Cameroon.',
       media: homeSlide2Id,
@@ -1463,9 +1463,9 @@ export const seed = async ({
       },
     ],
     meta: {
-      title: 'Donate | MegWah – My Earth',
+      title: 'Donate | Meg Wah – My Earth',
       description:
-        'Make a tax-deductible online donation via Omprakash 501(c)(3) or direct bank transfer to support MegWah’s conservation work in Cameroon.',
+        'Make a tax-deductible online donation via Omprakash 501(c)(3) or direct bank transfer to support Meg Wah’s conservation work in Cameroon.',
       image: homeSlide2Id,
     },
   })
@@ -1476,7 +1476,7 @@ export const seed = async ({
     slug: 'site-settings',
     context: getCtx(),
     data: {
-      siteName: 'MegWah',
+      siteName: 'Meg Wah',
       tagline: 'My Earth',
       logo: logoId,
       favicon: faviconId,
@@ -1513,7 +1513,7 @@ export const seed = async ({
       ],
       omprakashEmbedUrl: 'https://www.omprakash.org/global/meg-wah/donate/embed',
       fiscalSponsorNote:
-        'MegWah is fiscally sponsored in the United States by Omprakash, a registered 501(c)(3) nonprofit organization. Online donations are tax-deductible in the US, with UK Gift Aid options built right into the widget.',
+        'Meg Wah is fiscally sponsored in the United States by Omprakash, a registered 501(c)(3) nonprofit organization. Online donations are tax-deductible in the US, with UK Gift Aid options built right into the widget.',
       bankTransfer: {
         accountName: 'MEG WAH',
         accountNumber: '0220882629880201',
@@ -1648,7 +1648,7 @@ export const seed = async ({
           },
         },
       ],
-      copyrightText: 'MegWah (My Earth). All rights reserved.',
+      copyrightText: 'Meg Wah (My Earth). All rights reserved.',
       creditText: 'Powered by Christdev.',
     },
   })
@@ -1689,11 +1689,11 @@ export const seed = async ({
       existingBySourceUrl.set(normKey, doc)
       await ensureMedia(
         doc.sourceUrl,
-        doc.alt || 'MegWah environmental conservation in Cameroon',
+        doc.alt || 'Meg Wah environmental conservation in Cameroon',
         doc.filename?.replace(/\.[^.]+$/, '') || 'megwah-media',
       )
     }
   }
 
-  payload.logger.info('✓ MegWah WordPress migration & database seed completed successfully!')
+  payload.logger.info('✓ Meg Wah WordPress migration & database seed completed successfully!')
 }

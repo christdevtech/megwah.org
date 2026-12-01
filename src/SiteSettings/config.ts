@@ -10,7 +10,7 @@ export const SiteSettings: GlobalConfig = {
   admin: {
     group: 'Administration',
     description:
-      'Single source of truth for MegWah identity, contact details, social links, Omprakash donation embed, and Cameroon bank wire details.',
+      'Single source of truth for Meg Wah identity, contact details, social links, Omprakash donation embed, and Cameroon bank wire details.',
   },
   access: {
     read: () => true,
@@ -29,7 +29,7 @@ export const SiteSettings: GlobalConfig = {
                 {
                   name: 'siteName',
                   type: 'text',
-                  defaultValue: 'MegWah',
+                  defaultValue: 'Meg Wah',
                   required: true,
                   admin: { width: '50%' },
                 },
@@ -182,7 +182,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'fiscalSponsorNote',
               type: 'textarea',
               defaultValue:
-                'MegWah is fiscally sponsored in the United States by Omprakash, a registered 501(c)(3) nonprofit organization. Online donations are tax-deductible in the US (with UK Gift Aid also supported).',
+                'Meg Wah is fiscally sponsored in the United States by Omprakash, a registered 501(c)(3) nonprofit organization. Online donations are tax-deductible in the US (with UK Gift Aid also supported).',
             },
             {
               name: 'bankTransfer',

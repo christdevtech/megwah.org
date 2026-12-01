@@ -85,7 +85,7 @@ export default async function OurProjectsPage() {
         type="pageBanner"
         eyebrow="Field Programs & Conservation Action"
         heading="Our Projects"
-        subheading="Explore MegWah’s 11 community-rooted initiatives spanning Eco-Schools, Youth Leadership, Agroforestry, Clean Water (WASH), Wildlife Coexistence, and Civic Eco-Tech across Cameroon."
+        subheading="Explore Meg Wah’s 11 community-rooted initiatives spanning Eco-Schools, Youth Leadership, Agroforestry, Clean Water (WASH), Wildlife Coexistence, and Civic Eco-Tech across Cameroon."
       />
 
       <SectionShell theme="light">
@@ -98,19 +98,19 @@ export default async function OurProjectsPage() {
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 export const metadata: Metadata = {
-  title: 'Our Projects | MegWah – My Earth',
+  title: 'Our Projects | Meg Wah – My Earth',
   description:
-    'Explore all 11 MegWah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
+    'Explore all 11 Meg Wah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
   openGraph: mergeOpenGraph({
-    title: 'Our Projects | MegWah – My Earth',
+    title: 'Our Projects | Meg Wah – My Earth',
     description:
-      'Explore all 11 MegWah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
+      'Explore all 11 Meg Wah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
     url: '/our-projects',
   }),
   twitter: {
     card: 'summary_large_image',
-    title: 'Our Projects | MegWah – My Earth',
+    title: 'Our Projects | Meg Wah – My Earth',
     description:
-      'Explore all 11 MegWah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
+      'Explore all 11 Meg Wah grassroots conservation, Eco-School, youth leadership, WASH, and agroforestry projects across Cameroon.',
   },
 }

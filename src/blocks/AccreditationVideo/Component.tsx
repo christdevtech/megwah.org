@@ -12,7 +12,7 @@ export const AccreditationVideoBlockComponent: React.FC<AccreditationVideoBlockP
   description,
   highlights,
   youtubeVideoId = 'LqduBTdtKII',
-  videoTitle = 'Ako Peter – MegWah, Cameroon',
+  videoTitle = 'Ako Peter – Meg Wah, Cameroon',
   videoThumbnail,
   enableStickyMiniPlayer = true,
 }) => {
@@ -89,7 +89,7 @@ export const AccreditationVideoBlockComponent: React.FC<AccreditationVideoBlockP
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={customThumb}
-                  alt={videoTitle || 'MegWah Documentary'}
+                  alt={videoTitle || 'Meg Wah Documentary'}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-85"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-canopy-950/80 via-canopy-950/20 to-transparent" />
@@ -125,7 +125,7 @@ export const AccreditationVideoBlockComponent: React.FC<AccreditationVideoBlockP
                 )}
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?autoplay=1&rel=0`}
-                  title={videoTitle || 'MegWah Video'}
+                  title={videoTitle || 'Meg Wah Video'}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   className="h-full w-full border-0"

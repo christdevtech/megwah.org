@@ -28,7 +28,7 @@ export const FundingNeedsBlock: Block = {
       name: 'showAmbassadorBanner',
       type: 'checkbox',
       defaultValue: true,
-      label: 'Display "Become a MegWah Ambassador" Callout Banner',
+      label: 'Display "Become a Meg Wah Ambassador" Callout Banner',
     },
     {
       name: 'ambassadorHeading',
@@ -42,7 +42,7 @@ export const FundingNeedsBlock: Block = {
       name: 'ambassadorDescription',
       type: 'textarea',
       defaultValue:
-        'Represent MegWah in your community, university, or country to mobilize resources, awareness, and global solidarity for grassroots conservation in Cameroon.',
+        'Represent Meg Wah in your community, university, or country to mobilize resources, awareness, and global solidarity for grassroots conservation in Cameroon.',
       admin: {
         condition: (_, siblingData) => Boolean(siblingData?.showAmbassadorBanner),
       },

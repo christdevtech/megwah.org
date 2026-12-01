@@ -54,14 +54,16 @@ export async function Footer() {
             <Logo logoMedia={logoMedia} lightText />
           </Link>
           <p className="text-sm leading-relaxed text-white/85 max-w-md">
-            {footerData?.brandDescription ||
-              'Empowering local communities, children, and young people across Cameroon to care for our natural environment through education, policy advocacy, and ecosystem restoration.'}
+            {(footerData?.brandDescription ||
+              'Empowering local communities, children, and young people across Cameroon to care for our natural environment through education, policy advocacy, and ecosystem restoration.'
+            ).replace(/Meg\s*Wah/gi, 'Meg Wah')}
           </p>
           <div className="inline-flex items-start gap-2.5 rounded-xl bg-canopy-950/45 px-4 py-3 text-xs text-leaf-400 ring-1 ring-white/10 max-w-md">
             <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" />
             <span>
-              {siteSettings?.accreditationBadgeText ||
-                'Accredited by UNEP • Special Consultative Status with UN ECOSOC'}
+              {(siteSettings?.accreditationBadgeText ||
+                'Accredited by UNEP • Special Consultative Status with UN ECOSOC'
+              ).replace(/Meg\s*Wah/gi, 'Meg Wah')}
             </span>
           </div>
 
@@ -159,7 +161,10 @@ export async function Footer() {
         <div className="container py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <p>
             Copyright © {currentYear}{' '}
-            {footerData?.copyrightText || 'MegWah (My Earth). All rights reserved.'}{' '}
+            {(footerData?.copyrightText || 'Meg Wah (My Earth). All rights reserved.').replace(
+              /Meg\s*Wah/gi,
+              'Meg Wah',
+            )}{' '}
             {footerData?.creditText && (
               <span className="text-white/50">{footerData.creditText}</span>
             )}

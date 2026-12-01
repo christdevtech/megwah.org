@@ -96,7 +96,7 @@ export default async function BlogPostDetailPage({ params: paramsPromise }: Args
   )
   const authorNames = post.populatedAuthors?.length
     ? formatAuthors(post.populatedAuthors)
-    : 'MegWah Editorial Team'
+    : 'Meg Wah Editorial Team'
 
   return (
     <article className="pb-20">
@@ -174,7 +174,7 @@ export default async function BlogPostDetailPage({ params: paramsPromise }: Args
       {recentPosts.length > 0 && (
         <div className="container mt-20 pt-14 border-t border-border">
           <h2 className="text-2xl md:text-3xl font-extrabold text-canopy-950 dark:text-white mb-8">
-            More Stories from MegWah
+            More Stories from Meg Wah
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {recentPosts.map((rp) => (

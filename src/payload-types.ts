@@ -594,6 +594,10 @@ export interface Partner {
   id: string;
   name: string;
   logo: string | Media;
+  /**
+   * Choose a background color for this partner’s logo card (defaults to Pure White; use a dark shade for white transparent logos).
+   */
+  logoBackgroundColor?: string | null;
   websiteUrl?: string | null;
   featuredOnHome?: boolean | null;
   sortOrder?: number | null;
@@ -814,6 +818,10 @@ export interface PartnersCarouselBlock {
   visibleCards?: ('3' | '4' | '5') | null;
   pauseOnHover?: boolean | null;
   showControls?: boolean | null;
+  /**
+   * Default card background color for partner logos in this block (individual partners can also set their own background color).
+   */
+  cardBackgroundColor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'partnersCarousel';
@@ -1831,6 +1839,7 @@ export interface PartnersCarouselBlockSelect<T extends boolean = true> {
   visibleCards?: T;
   pauseOnHover?: T;
   showControls?: T;
+  cardBackgroundColor?: T;
   id?: T;
   blockName?: T;
 }
@@ -2177,6 +2186,7 @@ export interface GalleryAlbumsSelect<T extends boolean = true> {
 export interface PartnersSelect<T extends boolean = true> {
   name?: T;
   logo?: T;
+  logoBackgroundColor?: T;
   websiteUrl?: T;
   featuredOnHome?: T;
   sortOrder?: T;
@@ -2634,7 +2644,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Single source of truth for MegWah identity, contact details, social links, Omprakash donation embed, and Cameroon bank wire details.
+ * Single source of truth for Meg Wah identity, contact details, social links, Omprakash donation embed, and Cameroon bank wire details.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".

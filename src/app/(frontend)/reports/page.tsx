@@ -33,7 +33,7 @@ export default async function ReportsIndexPage() {
         type="pageBanner"
         eyebrow="Accountability & Transparency"
         heading="Activities & Impact Reports"
-        subheading="Download official MegWah annual activity reports and explore photographic documentation from our field programs across Cameroon."
+        subheading="Download official Meg Wah annual activity reports and explore photographic documentation from our field programs across Cameroon."
       />
 
       <SectionShell theme="light">
@@ -57,19 +57,19 @@ export default async function ReportsIndexPage() {
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 export const metadata: Metadata = {
-  title: 'Activities Reports | MegWah – My Earth',
+  title: 'Activities Reports | Meg Wah – My Earth',
   description:
-    'Download MegWah’s official annual activity reports and explore field photo highlights from Cameroon.',
+    'Download Meg Wah’s official annual activity reports and explore field photo highlights from Cameroon.',
   openGraph: mergeOpenGraph({
-    title: 'Activities Reports | MegWah – My Earth',
+    title: 'Activities Reports | Meg Wah – My Earth',
     description:
-      'Download MegWah’s official annual activity reports and explore field photo highlights from Cameroon.',
+      'Download Meg Wah’s official annual activity reports and explore field photo highlights from Cameroon.',
     url: '/reports',
   }),
   twitter: {
     card: 'summary_large_image',
-    title: 'Activities Reports | MegWah – My Earth',
+    title: 'Activities Reports | Meg Wah – My Earth',
     description:
-      'Download MegWah’s official annual activity reports and explore field photo highlights from Cameroon.',
+      'Download Meg Wah’s official annual activity reports and explore field photo highlights from Cameroon.',
   },
 }

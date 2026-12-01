@@ -94,7 +94,7 @@ export default async function ProjectDetailPage({ params: paramsPromise }: Args)
             className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-leaf-400 hover:underline mb-6"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All MegWah Projects
+            All Meg Wah Projects
           </Link>
 
           <div className="max-w-4xl space-y-4">
@@ -147,7 +147,7 @@ export default async function ProjectDetailPage({ params: paramsPromise }: Args)
             <div className="rounded-2xl bg-canopy-900 text-white p-6 space-y-4 shadow-md">
               <h2 className="text-lg font-extrabold">Support This Project</h2>
               <p className="text-sm text-white/80 leading-relaxed">
-                Help MegWah expand {project.title} to reach more communities, schools, and fragile
+                Help Meg Wah expand {project.title} to reach more communities, schools, and fragile
                 ecosystems in Cameroon.
               </p>
               <Button
@@ -156,7 +156,7 @@ export default async function ProjectDetailPage({ params: paramsPromise }: Args)
               >
                 <Link href="/donate">
                   <Heart className="mr-1.5 h-4 w-4 fill-current" />
-                  Donate to MegWah
+                  Donate to Meg Wah
                 </Link>
               </Button>
             </div>
@@ -200,7 +200,7 @@ export default async function ProjectDetailPage({ params: paramsPromise }: Args)
         {moreProjects.length > 0 && (
           <section className="mt-20 pt-14 border-t border-border">
             <h2 className="text-2xl md:text-3xl font-extrabold text-canopy-950 dark:text-white mb-8">
-              Explore More MegWah Projects
+              Explore More Meg Wah Projects
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {moreProjects.map((p) => (

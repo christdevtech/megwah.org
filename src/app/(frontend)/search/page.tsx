@@ -68,7 +68,7 @@ export default async function SearchPage({ searchParams: searchParamsPromise }: 
       <PageBannerHero
         type="pageBanner"
         eyebrow="Knowledge & Field Archive"
-        heading="Search MegWah"
+        heading="Search Meg Wah"
         subheading="Search across all conservation projects, blog stories, and annual activity reports."
       />
 
@@ -141,7 +141,7 @@ export default async function SearchPage({ searchParams: searchParamsPromise }: 
 
 export function generateMetadata(): Metadata {
   return {
-    title: 'Search | MegWah – My Earth',
-    description: 'Search MegWah conservation projects, stories, and activity reports.',
+    title: 'Search | Meg Wah – My Earth',
+    description: 'Search Meg Wah conservation projects, stories, and activity reports.',
   }
 }

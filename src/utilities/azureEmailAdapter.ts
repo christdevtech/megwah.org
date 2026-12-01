@@ -8,7 +8,7 @@ import type { EmailAdapter, SendEmailOptions } from 'payload'
 export const azureCommunicationEmailAdapter = (): EmailAdapter => {
   const adapter: EmailAdapter = ({ payload }) => {
     const defaultFromAddress = process.env.ACS_SENDER_ADDRESS || 'DoNotReply@megwah.org'
-    const defaultFromName = 'MegWah (My Earth)'
+    const defaultFromName = 'Meg Wah (My Earth)'
     const connectionString = process.env.ACS_CONNECTION_STRING
 
     const client = connectionString ? new EmailClient(connectionString) : null
@@ -33,7 +33,7 @@ export const azureCommunicationEmailAdapter = (): EmailAdapter => {
           return { simulated: true }
         }
 
-        const subject = message.subject || 'Notification from MegWah'
+        const subject = message.subject || 'Notification from Meg Wah'
         const content =
           typeof message.html === 'string'
             ? {

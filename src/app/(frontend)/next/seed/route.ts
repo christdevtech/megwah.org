@@ -22,7 +22,7 @@ export async function POST(): Promise<Response> {
 
     return Response.json({ success: true })
   } catch (e) {
-    payload.logger.error({ err: e, message: 'Error seeding MegWah data' })
+    payload.logger.error({ err: e, message: 'Error seeding Meg Wah data' })
     return new Response('Error seeding data.', { status: 500 })
   }
 }

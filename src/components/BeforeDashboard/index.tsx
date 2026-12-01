@@ -10,13 +10,13 @@ const BeforeDashboard: React.FC = () => {
   return (
     <div className={baseClass}>
       <Banner className={`${baseClass}__banner`} type="success">
-        <h4>MegWah (My Earth) — Content Management Dashboard</h4>
+        <h4>Meg Wah (My Earth) — Content Management Dashboard</h4>
       </Banner>
       Quick actions for managing megwah.org:
       <ul className={`${baseClass}__instructions`}>
         <li>
           <SeedButton />
-          {' to import or sync all live MegWah pages, 11 projects, photo albums, 18 blog posts, 2023–2024 PDF report, partners, and 301 redirects (or run '}
+          {' to import or sync all live Meg Wah pages, 11 projects, photo albums, 18 blog posts, 2023–2024 PDF report, partners, and 301 redirects (or run '}
           <code>pnpm migrate:wp</code>
           {' from the terminal), then '}
           <a href="/" target="_blank" rel="noreferrer">

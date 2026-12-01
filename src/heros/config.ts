@@ -52,7 +52,7 @@ export const hero: Field = {
       type: 'text',
       admin: {
         condition: (_, { type } = {}) => ['pageBanner', 'highImpact', 'lowImpact'].includes(type),
-        placeholder: 'e.g. MegWah — My Earth',
+        placeholder: 'e.g. Meg Wah — My Earth',
       },
     },
     {

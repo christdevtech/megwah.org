@@ -1,11 +1,11 @@
 import type { RequiredDataFromCollectionSlug } from 'payload'
 import { MEGWAH_IMPACT_STATS, MEGWAH_PILLARS } from './megwahData'
 
-// Pre-seeded fallback for the MegWah Home page so '/' renders MegWah immediately even before running `pnpm migrate:wp`
+// Pre-seeded fallback for the Meg Wah Home page so '/' renders Meg Wah immediately even before running `pnpm migrate:wp`
 export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
   slug: 'home',
   _status: 'published',
-  title: 'MegWah – My Earth',
+  title: 'Meg Wah – My Earth',
   hero: {
     type: 'pageBanner',
     eyebrow: 'UNEP Accredited • UN ECOSOC Consultative Status',
@@ -32,9 +32,9 @@ export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
     ],
   },
   meta: {
-    title: 'MegWah – My Earth | Grassroots Environmental Conservation in Cameroon',
+    title: 'Meg Wah – My Earth | Grassroots Environmental Conservation in Cameroon',
     description:
-      'MegWah (My Earth) is a UNEP-accredited environmental organization in Buea, Cameroon empowering youth and communities through Eco-Schools, reforestation, WASH, and policy advocacy.',
+      'Meg Wah (My Earth) is a UNEP-accredited environmental organization in Buea, Cameroon empowering youth and communities through Eco-Schools, reforestation, WASH, and policy advocacy.',
   },
   layout: [
     {
@@ -49,7 +49,7 @@ export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
         { label: 'US 501(c)(3) Fiscal Sponsorship via Omprakash' },
       ],
       youtubeVideoId: 'LqduBTdtKII',
-      videoTitle: 'Ako Peter – MegWah, Cameroon',
+      videoTitle: 'Ako Peter – Meg Wah, Cameroon',
       enableStickyMiniPlayer: true,
     },
     {

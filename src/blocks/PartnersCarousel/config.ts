@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { colorField } from '@/fields/color'
 
 export const PartnersCarousel: Block = {
   slug: 'partnersCarousel',
@@ -141,5 +142,16 @@ export const PartnersCarousel: Block = {
         },
       ],
     },
+    colorField({
+      name: 'cardBackgroundColor',
+      label: 'Default Logo Card Background Color',
+      defaultValue: '#ffffff',
+      overrides: {
+        admin: {
+          description:
+            'Default card background color for partner logos in this block (individual partners can also set their own background color).',
+        },
+      },
+    }),
   ],
 }

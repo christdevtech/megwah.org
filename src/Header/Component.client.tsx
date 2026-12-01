@@ -153,7 +153,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
         {/* Main Navigation Bar */}
         <div className="bg-white/95 dark:bg-canopy-950/95 backdrop-blur-md shadow-sm border-b border-border">
           <div className="container h-20 flex items-center justify-between gap-3">
-            <Link href="/" aria-label="MegWah Home" className="shrink-0">
+            <Link href="/" aria-label="Meg Wah Home" className="shrink-0">
               <Logo loading="eager" priority="high" logoMedia={logoMedia} />
             </Link>
 
@@ -337,7 +337,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              aria-label="MegWah Home"
+              aria-label="Meg Wah Home"
               className="shrink-0"
             >
               <Logo loading="eager" priority="high" logoMedia={logoMedia} />

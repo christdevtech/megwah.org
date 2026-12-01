@@ -20,6 +20,7 @@ export const PartnersCarouselBlockComponent: React.FC<PartnersCarouselBlockProps
   visibleCards,
   pauseOnHover,
   showControls,
+  cardBackgroundColor,
 }) => {
   let partners: Partner[] = []
   try {
@@ -36,6 +37,8 @@ export const PartnersCarouselBlockComponent: React.FC<PartnersCarouselBlockProps
     partners = []
   }
 
+  const defaultBg = cardBackgroundColor || '#ffffff'
+
   const items =
     partners.length > 0
       ? partners.map((p) => ({
@@ -45,11 +48,13 @@ export const PartnersCarouselBlockComponent: React.FC<PartnersCarouselBlockProps
             typeof p.logo === 'object' && p.logo?.url
               ? getMediaUrl(p.logo.url, p.logo.updatedAt)
               : null,
+          backgroundColor: p.logoBackgroundColor || defaultBg,
         }))
       : MEGWAH_PARTNERS.map((p) => ({
           name: p.name,
           href: p.websiteUrl,
           logoSrc: p.logoUrl,
+          backgroundColor: defaultBg,
         }))
 
   return (

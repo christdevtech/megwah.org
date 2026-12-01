@@ -57,19 +57,19 @@ export default async function OurBlogsPage() {
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
 export const metadata: Metadata = {
-  title: 'Our Blog | MegWah – My Earth',
+  title: 'Our Blog | Meg Wah – My Earth',
   description:
-    'Read field updates, youth conservation stories, community restoration milestones, and environmental advocacy news from MegWah in Cameroon.',
+    'Read field updates, youth conservation stories, community restoration milestones, and environmental advocacy news from Meg Wah in Cameroon.',
   openGraph: mergeOpenGraph({
-    title: 'Our Blog | MegWah – My Earth',
+    title: 'Our Blog | Meg Wah – My Earth',
     description:
-      'Read field updates, youth conservation stories, community restoration milestones, and environmental advocacy news from MegWah in Cameroon.',
+      'Read field updates, youth conservation stories, community restoration milestones, and environmental advocacy news from Meg Wah in Cameroon.',
     url: '/our-blogs',
   }),
   twitter: {
     card: 'summary_large_image',
-    title: 'Our Blog | MegWah – My Earth',
+    title: 'Our Blog | Meg Wah – My Earth',
     description:
-      'Read field updates, youth conservation stories, community restoration milestones, and environmental advocacy news from MegWah in Cameroon.',
+      'Read field updates, youth conservation stories, community restoration milestones, and environmental advocacy news from Meg Wah in Cameroon.',
   },
 }

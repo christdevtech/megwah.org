@@ -14,7 +14,7 @@ import { beforeSyncWithSearch } from '@/search/beforeSync'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const generateTitle: GenerateTitle<{ title?: string | null }> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | MegWah – My Earth` : 'MegWah – My Earth'
+  return doc?.title ? `${doc.title} | Meg Wah – My Earth` : 'Meg Wah – My Earth'
 }
 
 const generateURL: GenerateURL<{ slug?: string | null }> = ({ doc, collectionConfig }) => {

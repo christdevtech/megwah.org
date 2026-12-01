@@ -137,7 +137,7 @@ export const CommentSection: React.FC<Props> = ({ postId, initialComments }) => 
             <div>
               <p className="font-bold">Thank you for sharing your thoughts!</p>
               <p className="text-muted-foreground mt-0.5">
-                Your comment has been received and will appear once approved by a MegWah moderator.
+                Your comment has been received and will appear once approved by a Meg Wah moderator.
               </p>
             </div>
           </div>

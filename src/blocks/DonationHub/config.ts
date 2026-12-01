@@ -17,7 +17,7 @@ export const DonationHub: Block = {
       name: 'heading',
       type: 'text',
       required: true,
-      defaultValue: 'Support MegWah (My Earth)',
+      defaultValue: 'Support Meg Wah (My Earth)',
     },
     {
       name: 'description',

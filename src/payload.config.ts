@@ -30,7 +30,7 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     meta: {
-      titleSuffix: ' — MegWah CMS',
+      titleSuffix: ' — Meg Wah CMS',
       icons: [
         {
           rel: 'icon',

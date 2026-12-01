@@ -29,7 +29,7 @@ export const Logo: React.FC<Props> = ({
         /* eslint-disable-next-line @next/next/no-img-element */
         <img
           alt={
-            (typeof logoMedia === 'object' && logoMedia?.alt) || 'MegWah – My Earth Logo'
+            (typeof logoMedia === 'object' && logoMedia?.alt) || 'Meg Wah – My Earth Logo'
           }
           className="h-11 w-11 rounded-xl object-cover shadow-sm ring-1 ring-black/5 bg-white"
           decoding="async"
@@ -63,7 +63,7 @@ export const Logo: React.FC<Props> = ({
             lightText ? 'text-white' : 'text-canopy-950 dark:text-white',
           )}
         >
-          MegWah
+          Meg Wah
         </span>
         <span
           className={clsx(

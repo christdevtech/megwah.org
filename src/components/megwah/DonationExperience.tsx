@@ -22,7 +22,7 @@ export const DonationExperience: React.FC<Props> = ({
     siteSettings?.omprakashEmbedUrl || 'https://www.omprakash.org/global/meg-wah/donate/embed'
   const fiscalNote =
     siteSettings?.fiscalSponsorNote ||
-    'MegWah is fiscally sponsored in the US by Omprakash, a registered 501(c)(3) nonprofit. Online gifts are US tax-deductible, with UK Gift Aid also supported.'
+    'Meg Wah is fiscally sponsored in the US by Omprakash, a registered 501(c)(3) nonprofit. Online gifts are US tax-deductible, with UK Gift Aid also supported.'
 
   const bank = {
     accountName: siteSettings?.bankTransfer?.accountName || 'MEG WAH',
@@ -100,7 +100,7 @@ export const DonationExperience: React.FC<Props> = ({
           <div className="rounded-xl border border-border bg-white p-3 sm:p-5 shadow-xs overflow-hidden">
             <iframe
               src={embedUrl}
-              title="Donate to MegWah via Omprakash Fiscal Sponsorship"
+              title="Donate to Meg Wah via Omprakash Fiscal Sponsorship"
               className="w-full min-h-[760px] border-0 rounded-lg"
               loading="lazy"
             />

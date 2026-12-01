@@ -99,8 +99,9 @@ export const generateMeta = async (args: {
       ? siteSettings.favicon
       : null)
 
-  const rawTitle = doc?.meta?.title || doc?.title
-  const siteName = siteSettings?.siteName || 'MegWah – My Earth'
+  const normalizeOrgName = (str?: string | null) => str?.replace(/Meg\s*Wah/gi, 'Meg Wah')
+  const rawTitle = normalizeOrgName(doc?.meta?.title || doc?.title)
+  const siteName = normalizeOrgName(siteSettings?.siteName) || 'Meg Wah – My Earth'
   const title = rawTitle
     ? rawTitle.toLowerCase().includes('megwah') || rawTitle.toLowerCase().includes('meg wah')
       ? rawTitle
@@ -112,13 +113,14 @@ export const generateMeta = async (args: {
       ? doc.hero.subheading || doc.hero.slides?.[0]?.subtitle || undefined
       : undefined
 
-  const description =
+  const rawDescription =
     doc?.meta?.description ||
     (doc && 'summary' in doc ? (doc as Partial<Project>).summary : undefined) ||
     (doc && 'excerpt' in doc ? (doc as Partial<Post>).excerpt : undefined) ||
     pageHeroDescription ||
     siteSettings?.missionStatement ||
-    'MegWah (My Earth) is a UNEP-accredited and UN ECOSOC consultative environmental organization in Buea, Cameroon empowering communities, children, and young people.'
+    'Meg Wah (My Earth) is a UNEP-accredited and UN ECOSOC consultative environmental organization in Buea, Cameroon empowering communities, children, and young people.'
+  const description = normalizeOrgName(rawDescription) || rawDescription
 
   const slugStr = Array.isArray(doc?.slug) ? doc.slug.join('/') : doc?.slug || ''
   let canonicalPath = '/'

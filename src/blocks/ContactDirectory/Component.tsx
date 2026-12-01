@@ -140,7 +140,7 @@ export const ContactDirectoryBlockComponent: React.FC<ContactDirectoryBlockProps
         <div className="mt-14 overflow-hidden rounded-3xl border border-border shadow-sm bg-earth-100">
           <iframe
             src={mapUrl}
-            title="MegWah Headquarters Location in Buea, Cameroon"
+            title="Meg Wah Headquarters Location in Buea, Cameroon"
             className="w-full h-96 border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

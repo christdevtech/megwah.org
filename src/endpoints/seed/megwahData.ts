@@ -1,5 +1,5 @@
 /**
- * Canonical MegWah (My Earth) dataset extracted from https://megwah.org live audit.
+ * Canonical Meg Wah (My Earth) dataset extracted from https://megwah.org live audit.
  * Used by the WordPress migration script to enrich live WP REST API documents with structured
  * pillars, partner links, funding appeals, forms, and 301 redirects (with full offline fallbacks).
  */
@@ -115,7 +115,7 @@ export const MEGWAH_PROJECTS: ProjectSeedMeta[] = [
     sortOrder: 1,
     fallbackImageUrl: 'https://megwah.org/wp-content/uploads/2023/06/IMG_20220726_123440-scaled.jpg',
     fallbackParagraphs: [
-      'MegWah’s Agroforestry Project works alongside rural smallholder farmers across the Mount Cameroon landscape to replace slash-and-burn practices with regenerative tree-crop systems.',
+      'Meg Wah’s Agroforestry Project works alongside rural smallholder farmers across the Mount Cameroon landscape to replace slash-and-burn practices with regenerative tree-crop systems.',
       'By combining indigenous timber species, soil-enriching leguminous trees, and high-value fruit trees with staple food crops, farmers restore degraded watersheds while diversifying family income.',
     ],
   },
@@ -149,7 +149,7 @@ export const MEGWAH_PROJECTS: ProjectSeedMeta[] = [
     sortOrder: 3,
     fallbackImageUrl: 'https://megwah.org/wp-content/uploads/2023/05/Home2edited.jpg',
     fallbackParagraphs: [
-      'MegWah’s Eco-Camp brings young people out of traditional classrooms and directly into Cameroon’s rich rainforest and coastal ecosystems.',
+      'Meg Wah’s Eco-Camp brings young people out of traditional classrooms and directly into Cameroon’s rich rainforest and coastal ecosystems.',
       'Campers participate in guided biodiversity walks, waste-to-art workshops, indigenous storytelling, and hands-on tree nursery propagation to build an enduring love for nature.',
     ],
   },
@@ -167,7 +167,7 @@ export const MEGWAH_PROJECTS: ProjectSeedMeta[] = [
     fallbackImageUrl: 'https://megwah.org/wp-content/uploads/2023/06/Gp-pic-LWC-scaled.jpg',
     fallbackParagraphs: [
       'EcoKids introduces school-aged children to ecological literacy through weekly interactive club sessions, school gardens, nature poetry, and plastic-free campus drives.',
-      'Nearly a thousand Young Environmental Ambassadors have grown through MegWah’s school programs, carrying conservation habits back to their households.',
+      'Nearly a thousand Young Environmental Ambassadors have grown through Meg Wah’s school programs, carrying conservation habits back to their households.',
     ],
   },
   {
@@ -200,7 +200,7 @@ export const MEGWAH_PROJECTS: ProjectSeedMeta[] = [
     sortOrder: 6,
     fallbackImageUrl: 'https://megwah.org/wp-content/uploads/2023/06/Gp-pic-LWC-scaled.jpg',
     fallbackParagraphs: [
-      'MegWah’s Youth Leadership Training transforms passionate young adults into capable grassroots conservation leaders and green social entrepreneurs.',
+      'Meg Wah’s Youth Leadership Training transforms passionate young adults into capable grassroots conservation leaders and green social entrepreneurs.',
       'Participants receive intensive mentoring in ecological restoration, stakeholder facilitation, grant writing, and civic advocacy.',
     ],
   },
@@ -217,7 +217,7 @@ export const MEGWAH_PROJECTS: ProjectSeedMeta[] = [
     sortOrder: 7,
     fallbackImageUrl: 'https://megwah.org/wp-content/uploads/2023/06/IMG_20220726_130927.jpg',
     fallbackParagraphs: [
-      'Clean water access and healthy forested watersheds are inseparable. MegWah’s WASH Project pairs spring-catchment protection with practical water, sanitation, and hygiene improvements.',
+      'Clean water access and healthy forested watersheds are inseparable. Meg Wah’s WASH Project pairs spring-catchment protection with practical water, sanitation, and hygiene improvements.',
       'Flagship interventions include clean water access initiatives supporting visually impaired learners at the Bulu Blind Center and surrounding neighborhoods.',
     ],
   },
@@ -252,7 +252,7 @@ export const MEGWAH_PROJECTS: ProjectSeedMeta[] = [
     fallbackImageUrl: 'https://megwah.org/wp-content/uploads/2023/05/Home2edited.jpg',
     fallbackParagraphs: [
       'Encroachment and habitat fragmentation around Mount Cameroon have intensified crop-raiding incidents and dangerous encounters between rural farmers and endangered forest elephants.',
-      'MegWah collaborates with local communities and conservation partners like VoNat to deploy non-lethal bio-fencing, community sensitization, and livelihood resilience measures.',
+      'Meg Wah collaborates with local communities and conservation partners like VoNat to deploy non-lethal bio-fencing, community sensitization, and livelihood resilience measures.',
     ],
   },
   {
